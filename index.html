@@ -1,0 +1,2782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Belajar & Ujian ASAS Matematika IX — T.A. 2026/2027</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-3: #eff6ff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Math Formatting Native */
+    .math {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 1.07em;
+      letter-spacing: 0.01em;
+    }
+    .math sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      top: -0.52em;
+    }
+    .math sub {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      bottom: -0.25em;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px 2px;
+    }
+    .frac > span:last-child {
+      padding: 2px 4px 0;
+    }
+    .rad {
+      display: inline-flex;
+      align-items: baseline;
+    }
+    .rad-idx {
+      font-size: 0.68em;
+      margin-right: -2px;
+      transform: translateY(-0.45em);
+    }
+    .rad-sym {
+      font-weight: 600;
+      margin-right: 1px;
+    }
+    .rad-body {
+      border-top: 1.4px solid currentColor;
+      padding: 0 3px 0 2px;
+      display: inline-block;
+      line-height: 1.15;
+    }
+    .vec {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      border-left: 1.6px solid currentColor;
+      border-right: 1.6px solid currentColor;
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin: 0 3px;
+      font-size: 0.88em;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    /* Top Header & Navigation */
+    header.topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #93c5fd;
+    }
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .main-tabs {
+      display: flex;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.15);
+      color: inherit;
+      font-weight: 700;
+    }
+    .tab-btn.active .tab-badge {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 18px 60px;
+    }
+
+    .view-section { display: none; animation: fadeIn 0.25s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-emerald { background: var(--emerald); color: #fff; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.25); }
+    .btn-emerald:hover { background: #047857; }
+    .btn-violet { background: var(--violet); color: #fff; }
+    .btn-violet:hover { background: #6d28d9; }
+    .btn-amber { background: var(--amber-soft); color: #92400e; border-color: #fcd34d; }
+    .btn-amber:hover { background: #fde68a; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-2); border-color: #94a3b8; }
+    .btn-sm { padding: 7px 12px; font-size: 0.81rem; border-radius: 9px; }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pill-blue { background: var(--primary-soft); color: #1e40af; }
+    .pill-emerald { background: var(--emerald-soft); color: #065f46; }
+    .pill-amber { background: var(--amber-soft); color: #92400e; }
+    .pill-violet { background: var(--violet-soft); color: #5b21b6; }
+    .pill-rose { background: var(--rose-soft); color: #9f1239; }
+    .pill-slate { background: #e2e8f0; color: #334155; }
+
+    /* TAB 1: MATERI */
+    .bab-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .bab-card-btn {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .bab-card-btn:hover { border-color: #93c5fd; transform: translateY(-2px); }
+    .bab-card-btn.active {
+      border-color: var(--primary);
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+      box-shadow: var(--shadow-md);
+    }
+    .bab-num { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: var(--primary); letter-spacing: 0.04em; }
+    .bab-title { font-size: 0.98rem; font-weight: 700; margin-top: 3px; color: var(--text); }
+    .bab-meta { font-size: 0.78rem; color: var(--text-subtle); margin-top: 4px; }
+
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .concept-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .concept-box h4 {
+      font-size: 0.96rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .formula-strip {
+      background: #fff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 8px 0;
+      font-size: 0.94rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .example-mini {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #14532d;
+    }
+
+    /* TAB 2: LATIHAN & GENERATOR DINAMIS */
+    .toolbar-panel {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    select.control-select, input.control-input {
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    select.control-select:focus, input.control-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .ai-box {
+      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+      border: 1px solid #c4b5fd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    /* QUESTION RENDERING */
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .q-stem {
+      font-size: 1.02rem;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .q-diagram {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    /* Options PG & Multi */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .opt-item.selected { border-color: var(--primary); background: #eff6ff; }
+    .opt-item.correct { border-color: var(--emerald); background: #ecfdf5; }
+    .opt-item.wrong { border-color: var(--rose); background: #fff1f2; }
+    .opt-key {
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .opt-item.selected .opt-key { background: var(--primary); color: #fff; }
+    .opt-item.correct .opt-key { background: var(--emerald); color: #fff; }
+    .opt-item.wrong .opt-key { background: var(--rose); color: #fff; }
+
+    /* Benar-Salah Grid */
+    .bs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 420px;
+    }
+    .bs-btn {
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .bs-btn:hover { border-color: #93c5fd; }
+    .bs-btn.selected { border-color: var(--primary); background: #eff6ff; color: #1d4ed8; }
+    .bs-btn.correct { border-color: var(--emerald); background: #ecfdf5; color: #065f46; }
+    .bs-btn.wrong { border-color: var(--rose); background: #fff1f2; color: #9f1239; }
+
+    /* Menjodohkan Box */
+    .match-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .match-select {
+      min-width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Hint & Explanation Boxes */
+    .hint-panel {
+      margin-top: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 11px;
+      padding: 12px 15px;
+      font-size: 0.89rem;
+      color: #78350f;
+      display: none;
+    }
+    .hint-panel.show { display: block; }
+
+    .rationale-panel {
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: #14532d;
+      display: none;
+    }
+    .rationale-panel.wrong-state {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #881337;
+    }
+    .rationale-panel.show { display: block; }
+
+    /* TAB 3: EXAM 40 SOAL LAYOUT */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .exam-layout { grid-template-columns: 1fr; }
+    }
+
+    .exam-sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timer-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .timer-digits {
+      font-family: 'Courier New', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+    }
+    .timer-digits.warning { color: #fbbf24; }
+    .timer-digits.danger { color: #fb7185; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .nav-grid-40 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin: 12px 0 14px;
+    }
+    .num-pill {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      border: 1.5px solid var(--border-strong);
+      background: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.12s ease;
+    }
+    .num-pill:hover { border-color: var(--primary); }
+    .num-pill.answered { background: #dbeafe; border-color: #3b82f6; color: #1e40af; }
+    .num-pill.doubt { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .num-pill.current { ring: 2px solid var(--primary); background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(1.06); }
+    .num-pill.res-ok { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+    .num-pill.res-no { background: var(--rose); border-color: var(--rose); color: #fff; }
+
+    /* Modal Confirm */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    /* Result Analytics */
+    .score-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .score-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 4px solid #93c5fd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      z-index: 120;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">∑ IX</div>
+        <div>
+          <div class="brand-title">Portal ASAS Matematika Kelas IX</div>
+          <div class="brand-sub">Kisi-Kisi Lengkap T.A. 2026/2027 • Materi, Latihan Dinamis & Ujian 40 Soal</div>
+        </div>
+      </div>
+
+      <nav class="main-tabs" aria-label="Menu Utama">
+        <button class="tab-btn active" data-tab="materi" onclick="switchMainTab('materi')">
+          📚 Materi & Konsep <span class="tab-badge">4 Bab</span>
+        </button>
+        <button class="tab-btn" data-tab="latihan" onclick="switchMainTab('latihan')">
+          ⚡ Latihan & Generator Soal <span class="tab-badge">AI Dinamis</span>
+        </button>
+        <button class="tab-btn" data-tab="ujian" onclick="switchMainTab('ujian')">
+          📝 Simulasi Ujian ASAS <span class="tab-badge">40 Soal</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: MATERI & RINGKASAN KONSEP (4 BAB LENGKAP)          -->
+    <!-- ========================================================= -->
+    <section id="view-materi" class="view-section active">
+      <div class="bab-nav" id="babNav">
+        <button class="bab-card-btn active" onclick="selectBab(1, this)">
+          <div class="bab-num">Bab 1 • Kisi-Kisi No. 1–14</div>
+          <div class="bab-title">Bilangan Berpangkat & Bentuk Akar</div>
+          <div class="bab-meta">Sifat Eksponen, Pangkat Pecahan, Merasionalkan Akar, Notasi Ilmiah</div>
+        </button>
+        <button class="bab-card-btn" onclick="selectBab(2, this)">
+          <div class="bab-num">Bab 2 • Kisi-Kisi No. 15–20</div>
+          <div class="bab-title">Transformasi Geometri</div>
+          <div class="bab-meta">Translasi, Refleksi Sumbu-X, Rotasi 180°, Dilatasi & Gim</div>
+        </button>
+        <button class="bab-card-btn" onclick="selectBab(3, this)">
+          <div class="bab-num">Bab 3 • Kisi-Kisi No. 21–25, 29–37</div>
+          <div class="bab-title">Kesebangunan & Kekongruenan</div>
+          <div class="bab-meta">Syarat Bangun Datar, Trapesium, Segitiga Siku-siku, Karton & Bayangan</div>
+        </button>
+        <button class="bab-card-btn" onclick="selectBab(4, this)">
+          <div class="bab-num">Bab 4 • Kisi-Kisi No. 26–28, 38–40</div>
+          <div class="bab-title">Bangun Ruang Sisi Lengkung</div>
+          <div class="bab-meta">Tabung, Kerucut, Setengah Bola & Bangun Gabungan</div>
+        </button>
+      </div>
+
+      <div class="card" id="materiContent"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: LATIHAN & GENERATOR SOAL DINAMIS BERKALA           -->
+    <!-- ========================================================= -->
+    <section id="view-latihan" class="view-section">
+      <div class="toolbar-panel">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="pill pill-blue">Engine Generator Parametrik</span>
+            <span class="pill pill-emerald" id="practiceSeedLabel">Set Soal #1</span>
+          </div>
+          <h2 style="font-size:1.15rem;margin-top:6px;">Latihan Soal Adaptif Sesuai Kisi-Kisi</h2>
+          <p style="font-size:0.85rem;color:var(--text-muted);">Klik <strong>Ganti Paket Soal Baru</strong> kapan saja untuk membuat soal dengan angka, titik koordinat, dan ukuran baru secara otomatis.</p>
+        </div>
+
+        <div class="filter-row">
+          <select id="filterBab" class="control-select" onchange="renderPracticeList()">
+            <option value="all">Semua Bab (1–4)</option>
+            <option value="1">Bab 1: Pangkat & Akar</option>
+            <option value="2">Bab 2: Transformasi Geometri</option>
+            <option value="3">Bab 3: Kesebangunan & Kongruen</option>
+            <option value="4">Bab 4: Bangun Ruang Sisi Lengkung</option>
+          </select>
+
+          <select id="filterType" class="control-select" onchange="renderPracticeList()">
+            <option value="all">Semua Tipe Soal</option>
+            <option value="pg">Pilihan Ganda</option>
+            <option value="bs">Benar - Salah</option>
+            <option value="match">Menjodohkan</option>
+            <option value="multi">Pilihan Ganda Kompleks</option>
+          </select>
+
+          <button class="btn btn-primary" onclick="regeneratePracticeSet()">
+            🔄 Ganti Paket Soal Baru
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Smart Tutor / Custom Question Assistant -->
+      <div class="ai-box">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <strong style="color:#4c1d95;font-size:0.95rem;">✨ Asisten Cerdas & Generator Soal HOTS Tambahan</strong>
+            <p style="font-size:0.82rem;color:#5b21b6;">Pilih topik kisi-kisi di bawah untuk langsung membangkitkan 1 soal tantangan HOTS baru lengkap dengan pembahasan rinci.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <select id="aiTopicSelect" class="control-select" style="border-color:#c4b5fd;">
+              <option value="eksponen">Pangkat Negatif & Pangkat Nol (C3)</option>
+              <option value="akar">Merasionalkan Penyebut a - √b (C3)</option>
+              <option value="bakteri">Grafik Pertumbuhan Bakteri (C3)</option>
+              <option value="gim">Refleksi & Translasi Karakter Gim (C4)</option>
+              <option value="karton">Sisa Karton Bagian Bawah Foto (C4)</option>
+              <option value="trapesium_tengah">Titik Tengah Diagonal Trapesium (C4)</option>
+              <option value="lampion">Luas Lampion Kerucut + Bola (C4)</option>
+            </select>
+            <button class="btn btn-violet" onclick="generateSingleHotsChallenge()">
+              ⚡ Buat Soal Tantangan
+            </button>
+          </div>
+        </div>
+        <div id="aiGeneratedContainer" style="margin-top:14px;"></div>
+      </div>
+
+      <div id="practiceStatsBar" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+        <div id="practiceCountInfo" style="font-size:0.88rem;font-weight:600;color:var(--text-muted);">Menampilkan soal latihan...</div>
+        <div style="display:flex;gap:8px;">
+          <span class="pill pill-emerald" id="practiceScoreBadge">Skor Latihan: 0 Benar</span>
+        </div>
+      </div>
+
+      <div id="practiceList"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: SIMULASI UJIAN ASAS LENGKAP (TEPAT 40 SOAL)        -->
+    <!-- ========================================================= -->
+    <section id="view-ujian" class="view-section">
+      <!-- Header Kontrol Ujian -->
+      <div class="card" style="margin-bottom:18px;padding:16px 20px;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="pill pill-blue">Simulasi Resmi ASAS Ganjil</span>
+              <span class="pill pill-violet" id="examVersionBadge">Paket Ujian: Varian #1 (40 Soal)</span>
+            </div>
+            <h2 style="font-size:1.12rem;margin-top:5px;">Ujian Lengkap 40 Soal Sesuai Kisi-Kisi Nomor 1 – 40</h2>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="generateNewExamVariant()">
+              🎲 Ganti Variasi Paket Ujian (Acak Baru)
+            </button>
+            <button class="btn btn-emerald btn-sm" id="btnFinishExamTop" onclick="openFinishModal()">
+              ✅ Kumpulkan & Nilai Ujian
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Hasil Ujian (Tersembunyi sampai ujian dikumpulkan) -->
+      <div id="examResultArea" style="display:none;margin-bottom:22px;"></div>
+
+      <!-- Layout Utama Ujian (Kartu Soal Aktif + Navigasi 40 Nomor) -->
+      <div class="exam-layout" id="examWorkspace">
+        <div>
+          <div id="examQuestionCard"></div>
+
+          <!-- Navigasi Sebelumnya / Ragu / Berikutnya -->
+          <div class="card" style="padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <button class="btn btn-outline" id="btnPrevExam" onclick="navExam(-1)">⬅ Sebelumnya</button>
+
+            <button class="btn btn-amber" id="btnDoubtExam" onclick="toggleExamDoubt()">
+              🚩 Tandai Ragu-Ragu
+            </button>
+
+            <button class="btn btn-primary" id="btnNextExam" onclick="navExam(1)">Berikutnya ➡</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigasi Nomor 1 - 40 -->
+        <aside class="exam-sidebar">
+          <div class="timer-card">
+            <div>
+              <div style="font-size:0.74rem;color:#94a3b8;text-transform:uppercase;font-weight:700;">Sisa Waktu</div>
+              <div class="timer-digits" id="examTimerDisplay">90:00</div>
+            </div>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" id="btnPauseTimer" onclick="toggleTimerPause()">
+              ⏸ Jeda
+            </button>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);font-weight:600;">
+            <span>Terjawab: <strong id="examAnsweredCount" style="color:var(--primary);">0</strong>/40</span>
+            <span>Ragu: <strong id="examDoubtCount" style="color:var(--amber);">0</strong></span>
+          </div>
+
+          <div class="nav-grid-40" id="examNavGrid"></div>
+
+          <div style="font-size:0.74rem;color:var(--text-subtle);border-top:1px solid var(--border);padding-top:10px;line-height:1.45;">
+            <div>• <strong>No. 1–20:</strong> Pilihan Ganda</div>
+            <div>• <strong>No. 21–28:</strong> Benar - Salah</div>
+            <div>• <strong>No. 29–37:</strong> Menjodohkan</div>
+            <div>• <strong>No. 38–40:</strong> Pilihan Ganda Kompleks</div>
+          </div>
+
+          <button class="btn btn-emerald" style="width:100%;margin-top:12px;" onclick="openFinishModal()">
+            Selesai & Lihat Skor
+          </button>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KONFIRMASI SELESAI UJIAN -->
+  <div class="modal-backdrop" id="finishModal">
+    <div class="modal-box">
+      <h3 style="font-size:1.18rem;margin-bottom:8px;">Kumpulkan Jawaban Ujian?</h3>
+      <p id="finishModalText" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:18px;">
+        Pastikan semua soal telah diperiksa sebelum melihat hasil nilai akhir dan pembahasan lengkap.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button class="btn btn-outline" onclick="closeFinishModal()">Kembali Periksa</button>
+        <button class="btn btn-emerald" onclick="submitExam()">Ya, Nilai Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toastBox"></div>
+
+  <script>
+    /* =========================================================================
+       1. UTILITIES & RANDOM PARAMETRIC HELPERS
+       ========================================================================= */
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // HTML Math Helpers
+    const M = (html) => `<span class="math">${html}</span>`;
+    const F = (num, den) => `<span class="frac"><span>${num}</span><span>${den}</span></span>`;
+    const R = (body, idx = '') => idx
+      ? `<span class="rad"><sup class="rad-idx">${idx}</sup><span class="rad-sym">&radic;</span><span class="rad-body">${body}</span></span>`
+      : `<span class="rad"><span class="rad-sym">&radic;</span><span class="rad-body">${body}</span></span>`;
+    const V = (x, y) => `<span class="vec"><span>${x}</span><span>${y}</span></span>`;
+
+    function makePGOptions(correctHtml, distractorsHtml) {
+      const unique = [];
+      const seen = new Set();
+      [correctHtml, ...distractorsHtml].forEach(item => {
+        if (!seen.has(item)) {
+          seen.add(item);
+          unique.push(item);
+        }
+      });
+      while (unique.length < 4) {
+        unique.push(`${unique.length * 7 + 3}`);
+      }
+      const mixed = shuffle(unique.slice(0, 4));
+      return {
+        options: mixed,
+        answer: mixed.indexOf(correctHtml)
+      };
+    }
+
+    /* =========================================================================
+       2. SVG GEOMETRY & CHART GENERATORS (PRESISI & RESPONSIF)
+       ========================================================================= */
+    function svgBacteriaChart(n0, factor, stepHours) {
+      const pts = [0, 1, 2, 3].map(k => ({
+        t: k * stepHours,
+        y: n0 * Math.pow(factor, k)
+      }));
+      const maxY = pts[3].y;
+      const mapX = (i) => 55 + i * 75;
+      const mapY = (val) => 165 - (val / maxY) * 125;
+      const poly = pts.map((p, i) => `${mapX(i)},${mapY(p.y)}`).join(' ');
+      return `
+        <svg width="330" height="205" viewBox="0 0 330 205" role="img" aria-label="Grafik Pertumbuhan Bakteri">
+          <rect x="0" y="0" width="330" height="205" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+          <line x1="55" y1="25" x2="55" y2="165" stroke="#475569" stroke-width="2"/>
+          <line x1="55" y1="165" x2="305" y2="165" stroke="#475569" stroke-width="2"/>
+          <text x="14" y="95" font-size="11" fill="#334155" transform="rotate(-90 14,95)" font-weight="bold">Populasi</text>
+          <text x="155" y="196" font-size="11" fill="#334155" font-weight="bold">Waktu (jam)</text>
+          <polyline fill="none" stroke="#2563eb" stroke-width="3" points="${poly}"/>
+          ${pts.map((p, i) => `
+            <line x1="${mapX(i)}" y1="165" x2="${mapX(i)}" y2="${mapY(p.y)}" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+            <circle cx="${mapX(i)}" cy="${mapY(p.y)}" r="4.5" fill="#1d4ed8"/>
+            <text x="${mapX(i)}" y="180" font-size="11" text-anchor="middle" fill="#0f172a" font-weight="600">${p.t}</text>
+            <text x="${mapX(i) + 6}" y="${mapY(p.y) - 6}" font-size="10.5" fill="#1e3a8a" font-weight="700">${p.y}</text>
+          `).join('')}
+        </svg>`;
+    }
+
+    function svgReflectionX(points, showAnswer = false) {
+      // points: array of [x, y] in range -4..4
+      const cx = 140, cy = 120, scale = 22;
+      const toSvg = ([x, y]) => `${cx + x * scale},${cy - y * scale}`;
+      const origPoly = points.map(toSvg).join(' ');
+      const reflPts = points.map(([x, y]) => [x, -y]);
+      const reflPoly = reflPts.map(toSvg).join(' ');
+
+      let grid = '';
+      for (let i = -5; i <= 5; i++) {
+        grid += `<line x1="${cx + i*scale}" y1="15" x2="${cx + i*scale}" y2="225" stroke="#e2e8f0" stroke-width="1"/>`;
+        grid += `<line x1="20" y1="${cy - i*scale}" x2="260" y2="${cy - i*scale}" stroke="#e2e8f0" stroke-width="1"/>`;
+        if (i !== 0 && i >= -4 && i <= 4) {
+          grid += `<text x="${cx + i*scale}" y="${cy + 13}" font-size="9.5" text-anchor="middle" fill="#64748b">${i}</text>`;
+          grid += `<text x="${cx - 10}" y="${cy - i*scale + 3}" font-size="9.5" text-anchor="end" fill="#64748b">${i}</text>`;
+        }
+      }
+
+      return `
+        <svg width="280" height="240" viewBox="0 0 280 240">
+          <rect width="280" height="240" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          ${grid}
+          <line x1="20" y1="${cy}" x2="260" y2="${cy}" stroke="#0f172a" stroke-width="2"/>
+          <line x1="${cx}" y1="15" x2="${cx}" y2="225" stroke="#0f172a" stroke-width="2"/>
+          <text x="252" y="${cy - 6}" font-size="11" font-weight="bold" fill="#0f172a">x</text>
+          <text x="${cx + 7}" y="25" font-size="11" font-weight="bold" fill="#0f172a">y</text>
+          <polygon points="${origPoly}" fill="rgba(37,99,235,0.22)" stroke="#2563eb" stroke-width="2.2"/>
+          ${points.map(([x, y], idx) => `
+            <circle cx="${cx + x*scale}" cy="${cy - y*scale}" r="3.5" fill="#1d4ed8"/>
+            <text x="${cx + x*scale + 5}" y="${cy - y*scale - 4}" font-size="10" font-weight="700" fill="#1e3a8a">${String.fromCharCode(65+idx)}(${x},${y})</text>
+          `).join('')}
+          ${showAnswer ? `
+            <polygon points="${reflPoly}" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="2.2" stroke-dasharray="4,2"/>
+            ${reflPts.map(([x, y], idx) => `
+              <circle cx="${cx + x*scale}" cy="${cy - y*scale}" r="3.5" fill="#059669"/>
+              <text x="${cx + x*scale + 5}" y="${cy - y*scale + 11}" font-size="10" font-weight="700" fill="#065f46">${String.fromCharCode(65+idx)}'(${x},${y})</text>
+            `).join('')}
+          ` : ''}
+        </svg>`;
+    }
+
+    function svgTrapezoidSimilar(top1, bot1, side1, top2, bot2) {
+      return `
+        <svg width="360" height="145" viewBox="0 0 360 145">
+          <rect width="360" height="145" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <!-- Trapesium 1 -->
+          <polygon points="45,35 115,35 140,105 20,105" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <text x="80" y="28" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${top1} cm</text>
+          <text x="80" y="121" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${bot1} cm</text>
+          <text x="142" y="74" font-size="11" font-weight="700" fill="#1e3a8a">${side1} cm</text>
+          <text x="80" y="137" font-size="10" text-anchor="middle" fill="#64748b">Trapesium I</text>
+
+          <!-- Trapesium 2 -->
+          <polygon points="215,25 305,25 338,112 182,112" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="260" y="19" font-size="11" text-anchor="middle" font-weight="700" fill="#065f46">${top2} cm</text>
+          <text x="260" y="127" font-size="11" text-anchor="middle" font-weight="700" fill="#065f46">${bot2} cm</text>
+          <text x="336" y="72" font-size="12" font-weight="800" fill="#e11d48">x = ?</text>
+          <text x="260" y="139" font-size="10" text-anchor="middle" fill="#64748b">Trapesium II (Sebangun)</text>
+        </svg>`;
+    }
+
+    function svgTriangleParallel(ad, db, de) {
+      return `
+        <svg width="280" height="175" viewBox="0 0 280 175">
+          <rect width="280" height="175" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <polygon points="140,22 45,148 235,148" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="92.5" y1="85" x2="187.5" y2="85" stroke="#059669" stroke-width="2.4"/>
+          <text x="140" y="16" font-size="11.5" text-anchor="middle" font-weight="700">A</text>
+          <text x="35" y="154" font-size="11.5" font-weight="700">B</text>
+          <text x="241" y="154" font-size="11.5" font-weight="700">C</text>
+          <text x="80" y="84" font-size="11.5" font-weight="700" fill="#065f46">D</text>
+          <text x="193" y="84" font-size="11.5" font-weight="700" fill="#065f46">E</text>
+          <text x="104" y="54" font-size="11" font-weight="700" fill="#1e3a8a">${ad} cm</text>
+          <text x="54" y="120" font-size="11" font-weight="700" fill="#1e3a8a">${db} cm</text>
+          <text x="140" y="79" font-size="11" text-anchor="middle" font-weight="700" fill="#065f46">${de} cm</text>
+          <text x="140" y="164" font-size="12" text-anchor="middle" font-weight="800" fill="#e11d48">BC = ?</text>
+        </svg>`;
+    }
+
+    function svgRightTriangleAltitude(bd, dc) {
+      return `
+        <svg width="310" height="165" viewBox="0 0 310 165">
+          <rect width="310" height="165" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <polygon points="35,125 275,125 115,35" fill="#f8fafc" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="115" y1="35" x2="115" y2="125" stroke="#e11d48" stroke-width="2.3" stroke-dasharray="4,2"/>
+          <rect x="115" y="113" width="12" height="12" fill="none" stroke="#e11d48" stroke-width="1.5"/>
+          <text x="115" y="27" font-size="11.5" text-anchor="middle" font-weight="700">A (90°)</text>
+          <text x="25" y="130" font-size="11.5" font-weight="700">B</text>
+          <text x="281" y="130" font-size="11.5" font-weight="700">C</text>
+          <text x="115" y="142" font-size="11.5" text-anchor="middle" font-weight="700">D</text>
+          <text x="75" y="140" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${bd} cm</text>
+          <text x="195" y="140" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${dc} cm</text>
+          <text x="122" y="84" font-size="11.5" font-weight="800" fill="#e11d48">AD = ?</text>
+        </svg>`;
+    }
+
+    function svgParallelogramDiagonals() {
+      return `
+        <svg width="300" height="155" viewBox="0 0 300 155">
+          <rect width="300" height="155" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <polygon points="75,30 255,30 225,125 45,125" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="75" y1="30" x2="225" y2="125" stroke="#059669" stroke-width="1.8"/>
+          <line x1="255" y1="30" x2="45" y2="125" stroke="#059669" stroke-width="1.8"/>
+          <circle cx="150" cy="77.5" r="3.5" fill="#e11d48"/>
+          <text x="65" y="25" font-size="11.5" font-weight="700">D</text>
+          <text x="260" y="25" font-size="11.5" font-weight="700">C</text>
+          <text x="34" y="132" font-size="11.5" font-weight="700">A</text>
+          <text x="230" y="132" font-size="11.5" font-weight="700">B</text>
+          <text x="150" y="67" font-size="11" text-anchor="middle" font-weight="700" fill="#e11d48">O</text>
+        </svg>`;
+    }
+
+    function svgTrapezoidMidDiagonals(ab, dc) {
+      return `
+        <svg width="320" height="160" viewBox="0 0 320 160">
+          <rect width="320" height="160" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <polygon points="85,30 235,30 275,130 45,130" fill="#f8fafc" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="85" y1="30" x2="275" y2="130" stroke="#94a3b8" stroke-width="1.6"/>
+          <line x1="235" y1="30" x2="45" y2="130" stroke="#94a3b8" stroke-width="1.6"/>
+          <!-- Midpoints of diagonals: (180,80) and (140,80) -->
+          <line x1="140" y1="80" x2="180" y2="80" stroke="#e11d48" stroke-width="3"/>
+          <circle cx="140" cy="80" r="3.5" fill="#e11d48"/>
+          <circle cx="180" cy="80" r="3.5" fill="#e11d48"/>
+          <text x="76" y="25" font-size="11" font-weight="700">D</text>
+          <text x="240" y="25" font-size="11" font-weight="700">C</text>
+          <text x="34" y="136" font-size="11" font-weight="700">A</text>
+          <text x="280" y="136" font-size="11" font-weight="700">B</text>
+          <text x="160" y="22" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${dc} cm</text>
+          <text x="160" y="147" font-size="11" text-anchor="middle" font-weight="700" fill="#1e3a8a">${ab} cm</text>
+          <text x="131" y="74" font-size="10.5" font-weight="700" fill="#e11d48">P</text>
+          <text x="184" y="74" font-size="10.5" font-weight="700" fill="#e11d48">Q</text>
+        </svg>`;
+    }
+
+    function svgLampion(d, s) {
+      return `
+        <svg width="240" height="190" viewBox="0 0 240 190">
+          <rect width="240" height="190" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <!-- Kerucut atas -->
+          <polygon points="120,22 65,105 175,105" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+          <!-- Belahan bola bawah -->
+          <path d="M 65 105 A 55 55 0 0 0 175 105 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+          <line x1="65" y1="105" x2="175" y2="105" stroke="#1e3a8a" stroke-width="1.6" stroke-dasharray="4,2"/>
+          <text x="120" y="100" font-size="10.5" text-anchor="middle" font-weight="700" fill="#1e3a8a">d = ${d} cm</text>
+          <text x="160" y="62" font-size="10.5" font-weight="700" fill="#b45309">s = ${s} cm</text>
+        </svg>`;
+    }
+
+    function svgTower(d, tTab, sKer) {
+      return `
+        <svg width="240" height="205" viewBox="0 0 240 205">
+          <rect width="240" height="205" rx="10" fill="#fff" stroke="#e2e8f0"/>
+          <!-- Atap Kerucut -->
+          <polygon points="120,18 70,75 170,75" fill="#ffe4e6" stroke="#e11d48" stroke-width="2.2"/>
+          <!-- Badan Tabung -->
+          <rect x="70" y="75" width="100" height="105" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="120" y="189" font-size="10.5" text-anchor="middle" font-weight="700" fill="#1e3a8a">d = ${d} m</text>
+          <text x="176" y="132" font-size="10.5" font-weight="700" fill="#1e3a8a">t = ${tTab} m</text>
+          <text x="155" y="45" font-size="10.5" font-weight="700" fill="#be123c">s = ${sKer} m</text>
+        </svg>`;
+    }
+
+    /* =========================================================================
+       3. TAB 1 CONTENT: 4 BAB MATERI LENGKAP & RUMUS VISUAL
+       ========================================================================= */
+    const MATERI_DATA = {
+      1: {
+        title: 'Bab 1: Bilangan Berpangkat & Bentuk Akar',
+        subtitle: 'Mencakup Kisi-Kisi Nomor 1 sampai 14 (Pilihan Ganda)',
+        cards: [
+          {
+            heading: '1. Pangkat Bulat Positif, Negatif & Nol (No. 1, 2, 10, 11)',
+            body: `
+              <div class="formula-strip">${M('a<sup>n</sup> = a &times; a &times; &hellip; &times; a')} (sebanyak ${M('n')} faktor)</div>
+              <div class="formula-strip">${M('(-a)<sup>3</sup> = -a<sup>3</sup>')} (bilangan negatif pangkat ganjil hasilnya tetap negatif)</div>
+              <div class="formula-strip">${M('a<sup>-n</sup> = ' + F('1', 'a<sup>n</sup>'))} &nbsp;dan&nbsp; ${M('(' + F('a', 'b') + ')<sup>-n</sup> = (' + F('b', 'a') + ')<sup>n</sup>')}</div>
+              <div class="formula-strip">${M('a<sup>0</sup> = 1')} (untuk setiap ${M('a &ne; 0')})</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> ${M('(' + F('2', '3') + ')<sup>-3</sup> = (' + F('3', '2') + ')<sup>3</sup> = ' + F('27', '8'))}. Jika ${M('5<sup>0</sup> + 3<sup>0</sup> = 1 + 1 = 2')}.</div>
+            `
+          },
+          {
+            heading: '2. Sifat-Sifat Operasi Eksponen & Pangkat Pecahan (No. 3, 4)',
+            body: `
+              <div class="formula-strip">${M('a<sup>m</sup> &times; a<sup>n</sup> = a<sup>m+n</sup>')} &nbsp;|&nbsp; ${M('a<sup>m</sup> : a<sup>n</sup> = a<sup>m-n</sup>')}</div>
+              <div class="formula-strip">${M('(a<sup>m</sup>)<sup>n</sup> = a<sup>m &times; n</sup>')}</div>
+              <div class="formula-strip">Pangkat Pecahan: ${M('a<sup>' + F('1', 'n') + '</sup> = ' + R('a', 'n'))} dan ${M('a<sup>' + F('m', 'n') + '</sup> = ' + R('a<sup>m</sup>', 'n'))}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> ${M('(7<sup>' + F('1', '4') + '</sup>)<sup>3</sup> = 7<sup>' + F('3', '4') + '</sup> = ' + R('7<sup>3</sup>', '4') + ' = ' + R('343', '4'))}.</div>
+            `
+          },
+          {
+            heading: '3. Operasi & Merasionalkan Bentuk Akar (No. 5–9, 12)',
+            body: `
+              <div class="formula-strip">Penjumlahan: ${M('p' + R('c') + ' &plusmn; q' + R('c') + ' = (p &plusmn; q)' + R('c'))}</div>
+              <div class="formula-strip">Perkalian Aljabar: ${M('(a + ' + R('b') + ')(a - ' + R('b') + ') = a<sup>2</sup> - b')}</div>
+              <div class="formula-strip">Rasional Penyebut Tunggal: ${M(F('k', R('a')) + ' = ' + F('k' + R('a'), 'a'))}</div>
+              <div class="formula-strip">Rasional Penyebut Sekawan: ${M(F('k', 'a - ' + R('b')) + ' &times; ' + F('a + ' + R('b'), 'a + ' + R('b')) + ' = ' + F('k(a + ' + R('b') + ')', 'a<sup>2</sup> - b'))}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> ${M(F('6', '3 - ' + R('3')) + ' = ' + F('6(3 + ' + R('3') + ')', '9 - 3') + ' = 3 + ' + R('3'))}.</div>
+            `
+          },
+          {
+            heading: '4. Notasi Ilmiah & Pertumbuhan Eksponensial (No. 13, 14)',
+            body: `
+              <div class="formula-strip">Bentuk Baku: ${M('a &times; 10<sup>n</sup>')} dengan syarat ${M('1 &le; a < 10')}</div>
+              <div class="formula-strip">Pertumbuhan Bakteri: ${M('N(t) = N<sub>0</sub> &times; r<sup>t / T</sup>')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Kecepatan cahaya ${M('300.000.000')} m/s = ${M('3 &times; 10<sup>8</sup>')} m/s. Jika 50 bakteri membelah 2 setiap 2 jam, setelah 6 jam (${M('t/T = 3')}): ${M('50 &times; 2<sup>3</sup> = 400')} bakteri.</div>
+            `
+          }
+        ]
+      },
+      2: {
+        title: 'Bab 2: Transformasi Geometri',
+        subtitle: 'Mencakup Kisi-Kisi Nomor 15 sampai 20 (Pilihan Ganda)',
+        cards: [
+          {
+            heading: '1. Translasi / Pergeseran (No. 15, 16)',
+            body: `
+              <p style="font-size:0.88rem;color:var(--text-muted);">Translasi memindahkan seluruh titik bangun datar sejauh jarak dan arah tertentu <strong>tanpa mengubah bentuk, ukuran, maupun arah hadap</strong>.</p>
+              <div class="formula-strip">${M('P(x, y) &xrarr; T' + V('a', 'b') + ' &xrarr; P\'(x + a, y + b)')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Titik ${M('A(-2, 5)')} digeser oleh ${M('T' + V('4', '-3'))} menghasilkan ${M('A\'(-2+4, 5-3) = A\'(2, 2)')}.</div>
+            `
+          },
+          {
+            heading: '2. Refleksi / Pencerminan Sumbu-X (No. 18)',
+            body: `
+              <div class="formula-strip">Refleksi terhadap Sumbu-X: ${M('P(x, y) &xrarr; P\'(x, -y)')}</div>
+              <div class="formula-strip">Refleksi terhadap Sumbu-Y: ${M('P(x, y) &xrarr; P\'(-x, y)')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Titik ${M('B(3, 4)')} dicerminkan terhadap sumbu-X menjadi ${M('B\'(3, -4)')} (absis tetap, ordinat berlawanan tanda).</div>
+            `
+          },
+          {
+            heading: '3. Rotasi 180° Pusat O(0,0) & Dilatasi (No. 17, 19)',
+            body: `
+              <div class="formula-strip">Rotasi ${M('180&deg;')} pusat ${M('O(0,0)')}: ${M('P(x, y) &xrarr; P\'(-x, -y)')}</div>
+              <div class="formula-strip">Dilatasi pusat ${M('O(0,0)')} faktor skala ${M('k')}: ${M('P(x, y) &xrarr; P\'(kx, ky)')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> ${M('K(-4, 6)')} dirotasi ${M('180&deg;')} menjadi ${M('K\'(4, -6)')}, sehingga ${M('x\' + y\' = 4 + (-6) = -2')}.</div>
+            `
+          },
+          {
+            heading: '4. Komposisi Transformasi pada Gim Edukasi (No. 20)',
+            body: `
+              <p style="font-size:0.88rem;color:var(--text-muted);">Kerjakan transformasi <strong>secara berurutan</strong> dari langkah pertama ke langkah kedua.</p>
+              <div class="formula-strip">Langkah 1 (Refleksi Sumbu-X): ${M('(x, y) &xrarr; (x, -y)')}<br>Langkah 2 (Translasi ${M(V('a', 'b'))}): ${M('(x, -y) &xrarr; (x + a, -y + b)')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Karakter di ${M('(2, 3)')} refleksi sumbu-X &rarr; ${M('(2, -3)')}, lalu geser ${M(V('5', '4'))} &rarr; posisi akhir ${M('(7, 1)')}.</div>
+            `
+          }
+        ]
+      },
+      3: {
+        title: 'Bab 3: Kesebangunan & Kekongruenan',
+        subtitle: 'Mencakup Kisi-Kisi Nomor 21–25 (Benar-Salah) & 29–37 (Menjodohkan)',
+        cards: [
+          {
+            heading: '1. Syarat Kongruen vs Sebangun (No. 21–25, 32, 33)',
+            body: `
+              <div class="formula-strip"><strong>Kongruen (${M('&cong;')}):</strong> Bentuk DAN ukuran sama persis (sudut bersesuaian sama besar, sisi bersesuaian sama panjang).</div>
+              <div class="formula-strip"><strong>Sebangun (${M('&sim;')}):</strong> Bentuk sama, sudut bersesuaian sama besar, dan <strong>perbandingan sisi bersesuaian senilai</strong>.</div>
+              <div class="example-mini"><strong>Catatan Penting:</strong> Semua persegi pasti sebangun, tetapi persegi dan persegi panjang <em>tidak sebangun</em> karena rasio sisinya berbeda. Pada jajargenjang dengan 2 diagonal, terbentuk tepat <strong>4 pasang segitiga kongruen</strong>.</div>
+            `
+          },
+          {
+            heading: '2. Kesebangunan pada Segitiga & Garis Tinggi (No. 30, 31)',
+            body: `
+              <div class="formula-strip">Garis sejajar alas (${M('DE // BC')}): ${M(F('AD', 'AB') + ' = ' + F('AE', 'AC') + ' = ' + F('DE', 'BC'))}</div>
+              <div class="formula-strip">Segitiga siku-siku dengan garis tinggi ${M('AD')} ke sisi miring ${M('BC')}:<br>${M('AD<sup>2</sup> = BD &times; DC')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Jika ${M('BD = 4')} cm dan ${M('DC = 9')} cm, maka ${M('AD = ' + R('4 &times; 9') + ' = ' + R('36') + ' = 6')} cm.</div>
+            `
+          },
+          {
+            heading: '3. Sisa Karton Bagian Bawah Foto (No. 35)',
+            body: `
+              <div class="formula-strip">Karton ukuran ${M('L<sub>k</sub> &times; T<sub>k</sub>')}, sisa kiri = kanan = ${M('s')}, sisa atas = ${M('a')}, sisa bawah = ${M('b')}:<br>${M(F('L<sub>foto</sub>', 'L<sub>karton</sub>') + ' = ' + F('T<sub>foto</sub>', 'T<sub>karton</sub>'))} dengan ${M('L<sub>foto</sub> = L<sub>k</sub> - 2s')} dan ${M('T<sub>foto</sub> = T<sub>k</sub> - a - b')}</div>
+              <div class="example-mini"><strong>Trik Cepat:</strong> Hitung lebar dan tinggi foto dari perbandingan kesebangunan, lalu ${M('b = T<sub>karton</sub> - T<sub>foto</sub> - a')}.</div>
+            `
+          },
+          {
+            heading: '4. Bayangan Pohon & Titik Tengah Diagonal Trapesium (No. 36, 37)',
+            body: `
+              <div class="formula-strip">Tinggi & Bayangan: ${M(F('Tinggi Pohon', 'Tinggi Tiang') + ' = ' + F('Bayangan Pohon', 'Bayangan Tiang'))}</div>
+              <div class="formula-strip">Ruas garis penghubung titik tengah diagonal trapesium (${M('PQ')}):<br>${M('PQ = ' + F('AB - DC', '2'))} (setengah selisih sisi sejajar)</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Trapesium dengan sisi sejajar 18 cm dan 10 cm memiliki panjang penghubung titik tengah diagonal ${M(F('18 - 10', '2') + ' = 4')} cm.</div>
+            `
+          }
+        ]
+      },
+      4: {
+        title: 'Bab 4: Bangun Ruang Sisi Lengkung',
+        subtitle: 'Mencakup Kisi-Kisi Nomor 26–28 (Benar-Salah) & 38–40 (PG Kompleks)',
+        cards: [
+          {
+            heading: '1. Ciri-Ciri Bangun Ruang Sisi Lengkung (No. 28)',
+            body: `
+              <div class="formula-strip"><strong>Tabung:</strong> 3 sisi (2 lingkaran kongruen + 1 selimut), 2 rusuk lengkung, 0 titik sudut.</div>
+              <div class="formula-strip"><strong>Kerucut:</strong> 2 sisi (1 alas lingkaran + 1 selimut), 1 rusuk lengkung, 1 titik puncak.</div>
+              <div class="formula-strip"><strong>Bola:</strong> 1 sisi lengkung tertutup, 0 rusuk, 0 titik sudut.</div>
+            `
+          },
+          {
+            heading: '2. Rumus Tabung (No. 38)',
+            body: `
+              <div class="formula-strip">Jari-jari: ${M('r = ' + F('d', '2'))} &nbsp;|&nbsp; Luas Selimut: ${M('L<sub>selimut</sub> = 2&pi;rt')}</div>
+              <div class="formula-strip">Volume Tabung: ${M('V = &pi;r<sup>2</sup>t')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Tabung ${M('d = 14')} cm (${M('r = 7')} cm) dan ${M('t = 10')} cm: ${M('L<sub>selimut</sub> = 2 &times; ' + F('22', '7') + ' &times; 7 &times; 10 = 440')} cm², ${M('V = ' + F('22', '7') + ' &times; 49 &times; 10 = 1.540')} cm³.</div>
+            `
+          },
+          {
+            heading: '3. Rumus Kerucut & Setengah Bola (No. 26, 27)',
+            body: `
+              <div class="formula-strip">Pythagoras Kerucut: ${M('s<sup>2</sup> = r<sup>2</sup> + t<sup>2</sup>')} &nbsp;|&nbsp; Volume Kerucut: ${M('V = ' + F('1', '3') + '&pi;r<sup>2</sup>t')}</div>
+              <div class="formula-strip">Volume Setengah Bola: ${M('V = ' + F('2', '3') + '&pi;r<sup>3</sup>')}</div>
+              <div class="example-mini"><strong>Contoh Cepat:</strong> Kerucut dengan ${M('t = 12')} cm dan ${M('s = 13')} cm memiliki ${M('r = ' + R('13<sup>2</sup> - 12<sup>2</sup>') + ' = 5')} cm.</div>
+            `
+          },
+          {
+            heading: '4. Bangun Gabungan: Lampion & Menara (No. 39, 40)',
+            body: `
+              <div class="formula-strip"><strong>Lampion (Kerucut + Belahan Bola):</strong><br>${M('L<sub>permukaan</sub> = L<sub>selimut kerucut</sub> + L<sub>belahan bola</sub> = &pi;rs + 2&pi;r<sup>2</sup> = &pi;r(s + 2r)')}</div>
+              <div class="formula-strip"><strong>Menara (Tabung + Atap Kerucut):</strong><br>${M('L<sub>cat</sub> = L<sub>selimut tabung</sub> + L<sub>selimut kerucut</sub> = 2&pi;rt + &pi;rs')}</div>
+            `
+          }
+        ]
+      }
+    };
+
+    function selectBab(babId, btnEl) {
+      document.querySelectorAll('.bab-card-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const data = MATERI_DATA[babId];
+      document.getElementById('materiContent').innerHTML = `
+        <div class="card-header">
+          <div>
+            <h2 style="font-size:1.22rem;color:#0f172a;">${data.title}</h2>
+            <p style="font-size:0.86rem;color:var(--text-muted);">${data.subtitle}</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="jumpToPracticeBab(${babId})">
+            ⚡ Latihan Soal Bab ${babId}
+          </button>
+        </div>
+        <div class="materi-grid">
+          ${data.cards.map(c => `
+            <div class="concept-box">
+              <h4>${c.heading}</h4>
+              ${c.body}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function jumpToPracticeBab(babId) {
+      switchMainTab('latihan');
+      document.getElementById('filterBab').value = String(babId);
+      document.getElementById('filterType').value = 'all';
+      renderPracticeList();
+    }
+
+    /* =========================================================================
+       4. ENGINE GENERATOR 40 SOAL SESUAI KISI-KISI NOMOR 1 - 40
+       Setiap pemanggilan generateFull40Exam() membangkitkan angka & varian baru!
+       ========================================================================= */
+    function generateFull40Exam() {
+      const qs = [];
+
+      // --- NO 1 (PG - C1): Bilangan negatif dipangkatkan tiga ---
+      {
+        const base = randInt(2, 7);
+        const ans = -Math.pow(base, 3);
+        const pg = makePGOptions(`${ans}`, [
+          `${Math.pow(base, 3)}`,
+          `${-base * 3}`,
+          `${base * 3}`
+        ]);
+        qs.push({
+          no: 1, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C1',
+          indikator: 'Menentukan hasil bilangan negatif yang dipangkatkan tiga',
+          stem: `Hasil dari ${M(`(-${base})<sup>3</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: 'Bilangan negatif yang dipangkatkan bilangan ganjil (3) akan menghasilkan bilangan negatif.',
+          rationale: `${M(`(-${base})<sup>3</sup> = (-${base}) &times; (-${base}) &times; (-${base}) = ${ans}`)}.`
+        });
+      }
+
+      // --- NO 2 (PG - C2): Bilangan berpangkat negatif berbentuk pecahan ---
+      {
+        const pairs = [[2, 3], [2, 5], [3, 4], [3, 2], [4, 3]];
+        const [a, b] = pick(pairs);
+        const exp = pick([2, 3]);
+        const num = Math.pow(b, exp);
+        const den = Math.pow(a, exp);
+        const correct = M(F(num, den));
+        const pg = makePGOptions(correct, [
+          M(F(den, num)),
+          M(`-${F(num, den)}`),
+          M(`-${F(den, num)}`)
+        ]);
+        qs.push({
+          no: 2, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C2',
+          indikator: 'Menentukan hasil bilangan berpangkat negatif berbentuk pecahan',
+          stem: `Nilai dari ${M(`(${F(a, b)})<sup>-${exp}</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Gunakan sifat ${M(`(${F('a','b')})<sup>-n</sup> = (${F('b','a')})<sup>n</sup>`)}.`,
+          rationale: `${M(`(${F(a, b)})<sup>-${exp}</sup> = (${F(b, a)})<sup>${exp}</sup> = ${F(`${b}<sup>${exp}</sup>`, `${a}<sup>${exp}</sup>`)} = ${F(num, den)}`)}.`
+        });
+      }
+
+      // --- NO 3 (PG - C2): Operasi pembagian & perkalian pangkat basis sama ---
+      {
+        const base = pick([2, 3, 5, 6]);
+        const p1 = randInt(5, 9);
+        const p2 = randInt(2, 4);
+        const p3 = randInt(3, 6);
+        const resExp = p1 - p2 + p3;
+        const correct = M(`${base}<sup>${resExp}</sup>`);
+        const pg = makePGOptions(correct, [
+          M(`${base}<sup>${p1 + p2 - p3}</sup>`),
+          M(`${base}<sup>${p1 - p2 - p3}</sup>`),
+          M(`${base}<sup>${p1 + p2 + p3}</sup>`)
+        ]);
+        qs.push({
+          no: 3, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C2',
+          indikator: 'Menyederhanakan operasi pembagian dan perkalian bilangan berpangkat dengan basis sama',
+          stem: `Bentuk sederhana dari ${M(`${base}<sup>${p1}</sup> : ${base}<sup>${p2}</sup> &times; ${base}<sup>${p3}</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: 'Pembagian pangkat dikurang, perkalian pangkat ditambah.',
+          rationale: `${M(`${base}<sup>${p1} - ${p2} + ${p3}</sup> = ${base}<sup>${resExp}</sup>`)}.`
+        });
+      }
+
+      // --- NO 4 (PG - C3): Pangkat pecahan (pembilang 1) dipangkatkan kembali ke bentuk akar ---
+      {
+        const base = pick([2, 3, 5, 7]);
+        const den = pick([4, 5, 7]);
+        const num = pick([2, 3]);
+        const insideVal = Math.pow(base, num);
+        const correct = M(R(`${insideVal}`, `${den}`));
+        const pg = makePGOptions(correct, [
+          M(R(`${base * num}`, `${den}`)),
+          M(R(`${Math.pow(base, den)}`, `${num}`)),
+          M(R(`${base}`, `${den * num}`))
+        ]);
+        qs.push({
+          no: 4, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C3',
+          indikator: 'Mengubah bilangan berpangkat pecahan yang dipangkatkan kembali menjadi bentuk akar',
+          stem: `Bentuk akar dari ${M(`(${base}<sup>${F(1, den)}</sup>)<sup>${num}</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan pangkatnya terlebih dahulu: ${M(`(a<sup>1/n</sup>)<sup>m</sup> = a<sup>m/n</sup> = ${R('a<sup>m</sup>', 'n')}`)}.`,
+          rationale: `${M(`(${base}<sup>${F(1, den)}</sup>)<sup>${num}</sup> = ${base}<sup>${F(num, den)}</sup> = ${R(`${base}<sup>${num}</sup>`, `${den}`)} = ${R(`${insideVal}`, `${den}`)}`)}.`
+        });
+      }
+
+      // --- NO 5 (PG - C3): Penjumlahan dan pengurangan bentuk akar ---
+      {
+        const k = pick([2, 3, 5]);
+        const a = pick([4, 9, 16]); // sqrt(a) = 2, 3, 4
+        const b = pick([25, 36]);   // sqrt(b) = 5, 6
+        const c = pick([4, 9]);
+        const sa = Math.sqrt(a), sb = Math.sqrt(b), sc = Math.sqrt(c);
+        const total = sa + sb - sc;
+        const correct = M(`${total}${R(k)}`);
+        const pg = makePGOptions(correct, [
+          M(`${sa + sb + sc}${R(k)}`),
+          M(`${Math.abs(sa - sb + sc)}${R(k)}`),
+          M(`${total + 2}${R(k)}`)
+        ]);
+        qs.push({
+          no: 5, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan bentuk sederhana penjumlahan dan pengurangan bentuk akar',
+          stem: `Hasil dari ${M(`${R(a * k)} + ${R(b * k)} - ${R(c * k)}`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Sederhanakan masing-masing akar menjadi kelipatan ${M(R(k))}.`,
+          rationale: `${M(`${R(a*k)} + ${R(b*k)} - ${R(c*k)} = ${sa}${R(k)} + ${sb}${R(k)} - ${sc}${R(k)} = (${sa} + ${sb} - ${sc})${R(k)} = ${total}${R(k)}`)}.`
+        });
+      }
+
+      // --- NO 6 (PG - C3): Perkalian dua bentuk aljabar memuat bentuk akar ---
+      {
+        const a = randInt(3, 6);
+        const b = pick([2, 3, 5, 7]);
+        const ans = a * a - b;
+        const pg = makePGOptions(`${ans}`, [
+          `${a * a + b}`,
+          `${a - b}`,
+          M(`${a*a - b} + 2${R(b)}`)
+        ]);
+        qs.push({
+          no: 6, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan hasil perkalian dua bentuk aljabar yang memuat bentuk akar',
+          stem: `Hasil dari ${M(`(${a} + ${R(b)})(${a} - ${R(b)})`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Gunakan selisih dua kuadrat: ${M(`(a + ${R('b')})(a - ${R('b')}) = a<sup>2</sup> - b`)}.`,
+          rationale: `${M(`(${a} + ${R(b)})(${a} - ${R(b)}) = ${a}<sup>2</sup> - (${R(b)})<sup>2</sup> = ${a*a} - ${b} = ${ans}`)}.`
+        });
+      }
+
+      // --- NO 7 (PG - C3): Perkalian bentuk akar dengan jumlah dua bentuk akar ---
+      {
+        const k = pick([2, 3, 5]);
+        const m = pick([4, 9]); // k*m -> sqrt(m)*k
+        const n = pick([2, 3, 5, 7].filter(x => x !== k));
+        const sm = Math.sqrt(m);
+        const correct = M(`${sm * k} + ${R(k * n)}`);
+        const pg = makePGOptions(correct, [
+          M(`${k * m} + ${R(k + n)}`),
+          M(`${sm * k} + ${k * n}`),
+          M(`${R(k * m + k * n)}`)
+        ]);
+        qs.push({
+          no: 7, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan hasil perkalian bentuk akar dengan jumlah dua bentuk akar',
+          stem: `Hasil dari ${M(`${R(k)}(${R(k * m)} + ${R(n)})`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan distributif: ${M(`${R('a')}(${R('b')} + ${R('c')}) = ${R('ab')} + ${R('ac')}`)}.`,
+          rationale: `${M(`${R(k)} &times; ${R(k*m)} + ${R(k)} &times; ${R(n)} = ${R(k*k*m)} + ${R(k*n)} = ${sm * k} + ${R(k * n)}`)}.`
+        });
+      }
+
+      // --- NO 8 (PG - C2): Pembagian dua bentuk akar ---
+      {
+        const base = pick([2, 3, 5, 6]);
+        const q = pick([4, 9, 16, 25]);
+        const ans = Math.sqrt(q);
+        const pg = makePGOptions(`${ans}`, [
+          M(R(ans)),
+          `${q}`,
+          `${base}`
+        ]);
+        qs.push({
+          no: 8, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C2',
+          indikator: 'Menentukan hasil pembagian dua bentuk akar',
+          stem: `Hasil dari ${M(F(R(base * q), R(base)))} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Gunakan sifat ${M(`${F(R('a'), R('b'))} = ${R(F('a', 'b'))}`)}.`,
+          rationale: `${M(`${F(R(base * q), R(base))} = ${R(F(base * q, base))} = ${R(q)} = ${ans}`)}.`
+        });
+      }
+
+      // --- NO 9 (PG - C2): Merasionalkan penyebut bentuk akar tunggal ---
+      {
+        const b = pick([2, 3, 5, 6, 7]);
+        const mult = randInt(2, 5);
+        const num = b * mult;
+        const correct = M(`${mult}${R(b)}`);
+        const pg = makePGOptions(correct, [
+          M(`${num}${R(b)}`),
+          M(F(`${mult}${R(b)}`, `${b}`)),
+          M(`${mult + b}${R(b)}`)
+        ]);
+        qs.push({
+          no: 9, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C2',
+          indikator: 'Merasionalkan pecahan dengan penyebut bentuk akar tunggal',
+          stem: `Bentuk rasional dari ${M(F(num, R(b)))} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan pembilang dan penyebut dengan ${M(R(b))}.`,
+          rationale: `${M(`${F(num, R(b))} &times; ${F(R(b), R(b))} = ${F(`${num}${R(b)}`, b)} = ${mult}${R(b)}`)}.`
+        });
+      }
+
+      // --- NO 10 (PG - C3): Perkalian pangkat basis sama memuat pangkat negatif -> tentukan basis & pangkat ---
+      {
+        const base = pick([2, 3, 4, 5, 7]);
+        const p1 = randInt(3, 6);
+        const p2 = randInt(-9, -4);
+        const res = p1 + p2; // negative
+        const correct = `Bilangan pokok ${base} dan pangkat ${res}`;
+        const pg = makePGOptions(correct, [
+          `Bilangan pokok ${base} dan pangkat ${p1 - p2}`,
+          `Bilangan pokok ${base * 2} dan pangkat ${res}`,
+          `Bilangan pokok ${base} dan pangkat ${Math.abs(res)}`
+        ]);
+        qs.push({
+          no: 10, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan bilangan pokok dan pangkat dari hasil perkalian bilangan berpangkat negatif',
+          stem: `Hasil operasi ${M(`${base}<sup>${p1}</sup> &times; ${base}<sup>${p2}</sup>`)} dapat dinyatakan sebagai bilangan berpangkat dengan &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Jumlahkan pangkatnya karena bilangan pokoknya sama: ${M(`${p1} + (${p2})`)}.`,
+          rationale: `${M(`${base}<sup>${p1}</sup> &times; ${base}<sup>${p2}</sup> = ${base}<sup>${p1} + (${p2})</sup> = ${base}<sup>${res}</sup>`)}, sehingga bilangan pokoknya ${base} dan pangkatnya ${res}.`
+        });
+      }
+
+      // --- NO 11 (PG - C3): Operasi bilangan berpangkat memuat pangkat nol ---
+      {
+        const a = randInt(2, 5);
+        const b = randInt(3, 7);
+        const c = randInt(2, 4);
+        // (a^2 * b^0) + c^2
+        const ans = a * a * 1 + c * c;
+        const pg = makePGOptions(`${ans}`, [
+          `${c * c}`,
+          `${a * a * b + c * c}`,
+          `${a * 2 + c * 2}`
+        ]);
+        qs.push({
+          no: 11, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan hasil penyederhanaan operasi bilangan berpangkat yang memuat pangkat nol',
+          stem: `Nilai dari ${M(`${a}<sup>2</sup> &times; ${b}<sup>0</sup> + ${c}<sup>2</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Ingat bahwa setiap bilangan bukan nol dipangkatkan 0 bernilai 1 (${M(`${b}<sup>0</sup> = 1`)}).`,
+          rationale: `${M(`${a}<sup>2</sup> &times; ${b}<sup>0</sup> + ${c}<sup>2</sup> = ${a*a} &times; 1 + ${c*c} = ${a*a} + ${c*c} = ${ans}`)}.`
+        });
+      }
+
+      // --- NO 12 (PG - C3): Merasionalkan penyebut selisih bilangan bulat dan bentuk akar ---
+      {
+        // k / (a - sqrt(b)) where a^2 - b divides k cleanly
+        const configs = [
+          { k: 6, a: 3, b: 3 },   // denom = 9-3 = 6 -> 1*(3+sqrt(3))
+          { k: 14, a: 4, b: 2 },  // denom = 16-2 = 14 -> 4+sqrt(2)
+          { k: 8, a: 3, b: 5 },   // denom = 9-5 = 4 -> 2(3+sqrt(5)) = 6+2sqrt(5)
+          { k: 10, a: 4, b: 6 }   // denom = 16-6 = 10 -> 4+sqrt(6)
+        ];
+        const cfg = pick(configs);
+        const denom = cfg.a * cfg.a - cfg.b;
+        const factor = cfg.k / denom;
+        const correct = factor === 1
+          ? M(`${cfg.a} + ${R(cfg.b)}`)
+          : M(`${factor * cfg.a} + ${factor}${R(cfg.b)}`);
+        const wrong1 = factor === 1
+          ? M(`${cfg.a} - ${R(cfg.b)}`)
+          : M(`${factor * cfg.a} - ${factor}${R(cfg.b)}`);
+        const pg = makePGOptions(correct, [
+          wrong1,
+          M(F(`${cfg.a} + ${R(cfg.b)}`, `${cfg.a + cfg.b}`)),
+          M(`${cfg.k}(${cfg.a} + ${R(cfg.b)})`)
+        ]);
+        qs.push({
+          no: 12, bab: 1, babName: 'Bentuk Akar', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan bentuk ekuivalen pecahan dengan penyebut selisih bilangan bulat dan bentuk akar',
+          stem: `Bentuk yang ekuivalen dengan ${M(F(cfg.k, `${cfg.a} - ${R(cfg.b)}`))} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan dengan bentuk sekawan penyebut yaitu ${M(F(`${cfg.a} + ${R(cfg.b)}`, `${cfg.a} + ${R(cfg.b)}`))}.`,
+          rationale: `${M(`${F(cfg.k, `${cfg.a} - ${R(cfg.b)}`)} &times; ${F(`${cfg.a} + ${R(cfg.b)}`, `${cfg.a} + ${R(cfg.b)}`)} = ${F(`${cfg.k}(${cfg.a} + ${R(cfg.b)})`, `${cfg.a*cfg.a} - ${cfg.b}`)} = ${F(`${cfg.k}(${cfg.a} + ${R(cfg.b)})`, denom)}`)} = ${correct}.`
+        });
+      }
+
+      // --- NO 13 (PG - C2): Kecepatan cahaya dalam notasi ilmiah ---
+      {
+        const variants = [
+          { text: '300.000.000 m/s', val: M('3 &times; 10<sup>8</sup> m/s'), w1: M('30 &times; 10<sup>7</sup> m/s'), w2: M('3 &times; 10<sup>7</sup> m/s'), w3: M('0,3 &times; 10<sup>9</sup> m/s'), exp: '8' },
+          { text: '299.800.000 m/s', val: M('2,998 &times; 10<sup>8</sup> m/s'), w1: M('29,98 &times; 10<sup>7</sup> m/s'), w2: M('2,998 &times; 10<sup>7</sup> m/s'), w3: M('299,8 &times; 10<sup>6</sup> m/s'), exp: '8' },
+          { text: '300.000 km/detik', val: M('3 &times; 10<sup>5</sup> km/detik'), w1: M('30 &times; 10<sup>4</sup> km/detik'), w2: M('3 &times; 10<sup>6</sup> km/detik'), w3: M('0,3 &times; 10<sup>6</sup> km/detik'), exp: '5' }
+        ];
+        const v = pick(variants);
+        const pg = makePGOptions(v.val, [v.w1, v.w2, v.w3]);
+        qs.push({
+          no: 13, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C2',
+          indikator: 'Menuliskan kecepatan cahaya dalam notasi ilmiah dengan tepat',
+          stem: `Kecepatan rambat cahaya di ruang hampa sekitar <strong>${v.text}</strong>. Penulisan nilai tersebut dalam bentuk notasi ilmiah adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Notasi ilmiah berbentuk ${M('a &times; 10<sup>n</sup>')} dengan syarat ${M('1 &le; a < 10')}.`,
+          rationale: `Geser tanda koma ke kiri sebanyak ${v.exp} langkah agar bilangan pokok berada di antara 1 dan 10, sehingga diperoleh ${v.val}.`
+        });
+      }
+
+      // --- NO 14 (PG - C3): Grafik dan fungsi eksponensial pertumbuhan bakteri ---
+      {
+        const n0 = pick([20, 30, 50, 100]);
+        const factor = 2;
+        const step = pick([2, 3]);
+        const targetStep = pick([4, 5]);
+        const targetTime = step * targetStep;
+        const ans = n0 * Math.pow(factor, targetStep);
+        const pg = makePGOptions(`${ans} bakteri`, [
+          `${n0 * Math.pow(factor, targetStep - 1)} bakteri`,
+          `${n0 * targetStep * factor} bakteri`,
+          `${n0 * Math.pow(factor, targetStep + 1)} bakteri`
+        ]);
+        qs.push({
+          no: 14, bab: 1, babName: 'Bilangan Berpangkat', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan jumlah populasi bakteri pada waktu tertentu dari grafik eksponensial',
+          stem: `Perhatikan grafik pertumbuhan bakteri ${M(`N(t) = ${n0} &times; 2<sup>t/${step}</sup>`)} berikut! Jumlah populasi bakteri pada saat ${M(`t = ${targetTime}`)} jam adalah &hellip;`,
+          diagram: svgBacteriaChart(n0, factor, step),
+          options: pg.options, answer: pg.answer,
+          hint: `Substitusikan ${M(`t = ${targetTime}`)} ke dalam rumus ${M(`N(t) = ${n0} &times; 2<sup>t/${step}</sup>`)}.`,
+          rationale: `Untuk ${M(`t = ${targetTime}`)}, pangkatnya adalah ${M(`${targetTime}/${step} = ${targetStep}`)}. Maka ${M(`N(${targetTime}) = ${n0} &times; 2<sup>${targetStep}</sup> = ${n0} &times; ${Math.pow(2, targetStep)} = ${ans}`)} bakteri.`
+        });
+      }
+
+      // --- NO 15 (PG - C2): Pergeseran bangun datar ukuran & arah hadap tetap -> Translasi ---
+      {
+        const bangun = pick(['segitiga ABC', 'persegi panjang PQRS', 'trapesium KLMN']);
+        const pg = makePGOptions('Translasi (Pergeseran)', [
+          'Refleksi (Pencerminan)',
+          'Rotasi (Perputaran)',
+          'Dilatasi (Perkalian)'
+        ]);
+        qs.push({
+          no: 15, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C2',
+          indikator: 'Menentukan jenis transformasi dari pergeseran bangun datar dengan ukuran dan arah hadap tetap',
+          stem: `Sebuah bangun datar ${bangun} digeser sejauh 6 satuan ke kanan dan 4 satuan ke bawah sehingga menghasilkan bayangan dengan bentuk, ukuran, dan arah hadap yang tetap sama. Jenis transformasi yang terjadi adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: 'Transformasi yang hanya memindahkan posisi tanpa memutar, membalik, atau mengubah ukuran.',
+          rationale: 'Translasi (pergeseran) memindahkan setiap titik bangun datar dengan arah dan jarak yang sama tanpa mengubah bentuk, ukuran, maupun arah hadap.'
+        });
+      }
+
+      // --- NO 16 (PG - C3): Koordinat titik sudut segitiga & vektor translasi ---
+      {
+        const ax = randInt(-4, 3), ay = randInt(-2, 5);
+        const tx = randInt(-3, 6) || 4, ty = randInt(-5, 4) || -3;
+        const rx = ax + tx, ry = ay + ty;
+        const correct = M(`B'(${rx}, ${ry})`);
+        const pg = makePGOptions(correct, [
+          M(`B'(${ax - tx}, ${ay - ty})`),
+          M(`B'(${rx}, ${ay - ty})`),
+          M(`B'(${ry}, ${rx})`)
+        ]);
+        qs.push({
+          no: 16, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan koordinat bayangan salah satu titik sudut segitiga akibat translasi',
+          stem: `Diketahui segitiga ${M('ABC')} dengan titik sudut ${M(`A(${ax - 2}, ${ay + 1})`)}, ${M(`B(${ax}, ${ay})`)}, dan ${M(`C(${ax + 3}, ${ay - 2})`)}. Jika segitiga tersebut ditranslasikan oleh ${M(`T${V(tx, ty)}`)}, koordinat bayangan titik ${M('B')} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Gunakan rumus translasi ${M(`B'(x + a, y + b)`)}.`,
+          rationale: `${M(`B'(${ax} + (${tx}), ${ay} + (${ty})) = B'(${rx}, ${ry})`)}.`
+        });
+      }
+
+      // --- NO 17 (PG - C3): Koordinat titik, pusat O(0,0), dan faktor skala dilatasi ---
+      {
+        const px = randInt(-5, 5) || 3;
+        const py = randInt(-5, 5) || -4;
+        const k = pick([-2, 2, 3, -3]);
+        const rx = px * k, ry = py * k;
+        const correct = M(`P'(${rx}, ${ry})`);
+        const pg = makePGOptions(correct, [
+          M(`P'(${px + k}, ${py + k})`),
+          M(`P'(${-rx}, ${ry})`),
+          M(`P'(${ry}, ${rx})`)
+        ]);
+        qs.push({
+          no: 17, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan koordinat bayangan titik hasil dilatasi',
+          stem: `Titik ${M(`P(${px}, ${py})`)} didilatasikan dengan pusat ${M('O(0, 0)')} dan faktor skala ${M(`k = ${k}`)}. Koordinat bayangan titik ${M('P')} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan kedua koordinat titik asal dengan faktor skala ${M('k')}: ${M(`P'(kx, ky)`)}.`,
+          rationale: `${M(`P'(${k} &times; (${px}), ${k} &times; (${py})) = P'(${rx}, ${ry})`)}.`
+        });
+      }
+
+      // --- NO 18 (PG - C2): Gambar bangun datar & refleksi terhadap sumbu-x ---
+      {
+        const pts = [[1, 1], [4, 1], [3, 3]];
+        const refl = pts.map(([x, y]) => `(${x}, ${-y})`).join(', ');
+        const correct = `Segitiga di Kuadran IV dengan titik sudut ${M(`A'(1, -1), B'(4, -1), C'(3, -3)`)}`;
+        const pg = makePGOptions(correct, [
+          `Segitiga di Kuadran II dengan titik sudut ${M(`A'(-1, 1), B'(-4, 1), C'(-3, 3)`)}`,
+          `Segitiga di Kuadran III dengan titik sudut ${M(`A'(-1, -1), B'(-4, -1), C'(-3, -3)`)}`,
+          `Segitiga di Kuadran IV dengan titik sudut ${M(`A'(1, -1), B'(1, -4), C'(3, -3)`)}`
+        ]);
+        qs.push({
+          no: 18, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C2',
+          indikator: 'Menentukan hasil refleksi bangun datar pada bidang koordinat terhadap sumbu x',
+          stem: `Perhatikan gambar segitiga ${M('ABC')} pada bidang koordinat Kartesius di bawah ini. Jika segitiga ${M('ABC')} direfleksikan terhadap <strong>sumbu-x</strong>, posisi dan koordinat bayangannya adalah &hellip;`,
+          diagram: svgReflectionX(pts, false),
+          options: pg.options, answer: pg.answer,
+          hint: `Pencerminan terhadap sumbu-x mengubah ${M('(x, y) &rarr; (x, -y)')} (bangun terbalik ke bawah sumbu-x).`,
+          rationale: `Refleksi terhadap sumbu-x mempertahankan nilai x dan mengubah tanda y menjadi negatif: ${refl}, sehingga segitiga berada di Kuadran IV.`
+        });
+      }
+
+      // --- NO 19 (PG - C3): Rotasi 180° pusat O(0,0) menentukan penjumlahan koordinat bayangan ---
+      {
+        const x = randInt(-7, 8) || 5;
+        const y = randInt(-8, 7) || -3;
+        const xp = -x, yp = -y;
+        const sum = xp + yp;
+        const pg = makePGOptions(`${sum}`, [
+          `${x + y}`,
+          `${xp - yp}`,
+          `${Math.abs(sum) + 2}`
+        ]);
+        qs.push({
+          no: 19, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C3',
+          indikator: 'Menentukan nilai penjumlahan koordinat bayangan hasil rotasi 180° pusat O(0,0)',
+          stem: `Titik ${M(`M(${x}, ${y})`)} dirotasikan sebesar ${M('180&deg;')} dengan pusat ${M('O(0, 0)')} menghasilkan bayangan ${M(`M'(x', y')`)}. Nilai dari ${M(`x' + y'`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Rotasi ${M('180&deg;')} dengan pusat ${M('O(0,0)')} mengubah ${M('(x, y) &rarr; (-x, -y)')}.`,
+          rationale: `Bayangan ${M(`M(${x}, ${y})`)} adalah ${M(`M'(${xp}, ${yp})`)}. Maka ${M(`x' + y' = (${xp}) + (${yp}) = ${sum}`)}.`
+        });
+      }
+
+      // --- NO 20 (PG - C4): Kontekstual gim edukasi melalui refleksi & translasi ---
+      {
+        const x0 = randInt(1, 5);
+        const y0 = randInt(2, 6);
+        // Step 1: refleksi terhadap sumbu-x -> (x0, -y0)
+        // Step 2: translasi (tx, ty) -> (x0 + tx, -y0 + ty)
+        const tx = randInt(2, 6);
+        const ty = randInt(3, 8);
+        const fx = x0 + tx;
+        const fy = -y0 + ty;
+        const correct = M(`(${fx}, ${fy})`);
+        const pg = makePGOptions(correct, [
+          M(`(${-x0 + tx}, ${y0 + ty})`),
+          M(`(${fx}, ${y0 + ty})`),
+          M(`(${x0 - tx}, ${-y0 - ty})`)
+        ]);
+        qs.push({
+          no: 20, bab: 2, babName: 'Transformasi Geometri', type: 'pg', cog: 'C4',
+          indikator: 'Menentukan koordinat akhir posisi karakter gim melalui refleksi dan translasi',
+          stem: `Dalam sebuah gim edukasi petualangan, karakter utama berada pada koordinat ${M(`(${x0}, ${y0})`)}. Karakter tersebut masuk ke portal cermin <strong>sumbu-x</strong>, kemudian melompat sejauh ${tx} satuan ke kanan dan ${ty} satuan ke atas. Koordinat akhir posisi karakter sekarang adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `1) Refleksikan ${M(`(${x0}, ${y0})`)} terhadap sumbu-x dulu. 2) Tambahkan translasi ${M(V(tx, ty))}.`,
+          rationale: `Langkah 1 (Refleksi sumbu-x): ${M(`(${x0}, ${y0}) &xrarr; (${x0}, ${-y0})`)}. Langkah 2 (Translasi ${M(V(tx, ty))}): ${M(`(${x0} + ${tx}, ${-y0} + ${ty}) = (${fx}, ${fy})`)}.`
+        });
+      }
+
+      // --- NO 21 (Benar-Salah - C2): Dua ubin persegi dari kemasan sama -> kongruen ---
+      {
+        const sisi = pick([30, 40, 50, 60]);
+        qs.push({
+          no: 21, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'bs', cog: 'C2',
+          indikator: 'Menentukan kebenaran pernyataan tentang kekongruenan dua ubin persegi dari kemasan yang sama',
+          stem: `Pernyataan: <em>"Dua buah ubin keramik berbentuk persegi berukuran ${sisi} cm &times; ${sisi} cm yang diambil dari satu dus kemasan pabrik yang sama pasti saling kongruen."</em>`,
+          answer: true,
+          hint: 'Dua bangun dikatakan kongruen jika bentuk dan ukurannya sama persis.',
+          rationale: `<strong>BENAR.</strong> Kedua ubin memiliki bentuk yang sama (persegi, semua sudut 90°) dan ukuran panjang sisi yang sama persis (${sisi} cm), sehingga memenuhi syarat kekongruenan.`
+        });
+      }
+
+      // --- NO 22 (Benar-Salah - C2): Ubin persegi dan persegi panjang -> kesebangunan ---
+      {
+        const s = pick([30, 40]);
+        const p = s + 20, l = s;
+        qs.push({
+          no: 22, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'bs', cog: 'C2',
+          indikator: 'Menentukan kebenaran pernyataan tentang kesebangunan ubin persegi dan persegi panjang',
+          stem: `Pernyataan: <em>"Sebuah ubin persegi berukuran ${s} cm &times; ${s} cm sebangun dengan ubin persegi panjang berukuran ${p} cm &times; ${l} cm karena semua sudutnya sama besar yaitu 90&deg;."</em>`,
+          answer: false,
+          hint: 'Kesebangunan bangun segi empat memerlukan DUA syarat: sudut sama besar DAN perbandingan sisi bersesuaian senilai.',
+          rationale: `<strong>SALAH.</strong> Meskipun semua sudutnya 90°, perbandingan sisi-sisinya tidak senilai (${M(`${F(s, p)} &ne; ${F(s, l)}`)}) sehingga persegi dan persegi panjang tidak sebangun.`
+        });
+      }
+
+      // --- NO 23 (Benar-Salah - C2): Ukuran dua foto persegi panjang -> kesebangunan ---
+      {
+        const isSimilar = pick([true, false]);
+        const w1 = 4, h1 = 6;
+        const w2 = isSimilar ? 8 : 8;
+        const h2 = isSimilar ? 12 : 10;
+        qs.push({
+          no: 23, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'bs', cog: 'C2',
+          indikator: 'Menentukan kebenaran pernyataan tentang kesebangunan dua buah foto persegi panjang',
+          stem: `Pernyataan: <em>"Dua buah foto berbentuk persegi panjang yang masing-masing berukuran ${w1} cm &times; ${h1} cm dan ${w2} cm &times; ${h2} cm merupakan dua bangun yang sebangun."</em>`,
+          answer: isSimilar,
+          hint: `Bandingkan rasio lebar (${w1} : ${w2}) dengan rasio tinggi (${h1} : ${h2}).`,
+          rationale: isSimilar
+            ? `<strong>BENAR.</strong> Perbandingan sisi bersesuaian senilai: ${M(`${F(w1, w2)} = ${F(1, 2)}`)} dan ${M(`${F(h1, h2)} = ${F(1, 2)}`)}.`
+            : `<strong>SALAH.</strong> Perbandingan sisi bersesuaian tidak sama: ${M(`${F(w1, w2)} = ${F(1, 2)}`)}, sedangkan ${M(`${F(h1, h2)} = ${F(3, 5)}`)}.`
+        });
+      }
+
+      // --- NO 24 (Benar-Salah - C3): Syarat kesebangunan foto dan poster persegi panjang ---
+      {
+        const wf = 6, hf = 9; // rasio 2:3
+        const wp = 40, hp = 60; // rasio 2:3
+        qs.push({
+          no: 24, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'bs', cog: 'C3',
+          indikator: 'Menentukan kebenaran pernyataan tentang syarat kesebangunan foto dan poster persegi panjang',
+          stem: `Pernyataan: <em>"Sebuah foto berukuran ${wf} cm &times; ${hf} cm dan sebuah poster berukuran ${wp} cm &times; ${hp} cm dikatakan sebangun karena besar keempat sudutnya sama (90&deg;) serta perbandingan sisi-sisi yang bersesuaian sama yaitu ${F(3, 20)}."</em>`,
+          answer: true,
+          hint: `Periksa apakah ${M(`${F(wf, wp)} = ${F(hf, hp)} = ${F(3, 20)}`)}.`,
+          rationale: `<strong>BENAR.</strong> Kedua syarat kesebangunan terpenuhi: sudut bersesuaian 90° dan ${M(`${F(6, 40)} = ${F(9, 60)} = ${F(3, 20)}`)}.`
+        });
+      }
+
+      // --- NO 25 (Benar-Salah - C4): Poster yang diperkecil terhadap kekongruenan dengan foto ---
+      {
+        qs.push({
+          no: 25, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'bs', cog: 'C4',
+          indikator: 'Menentukan kebenaran pernyataan tentang kekongruenan poster yang diperkecil dengan foto',
+          stem: `Pernyataan: <em>"Sebuah poster berukuran 60 cm &times; 90 cm diperkecil dengan faktor skala ${F(1, 3)} sehingga ukurannya menjadi 20 cm &times; 30 cm. Hasil perkecilan poster tersebut pasti kongruen dengan selembar foto berukuran 10 cm &times; 15 cm."</em>`,
+          answer: false,
+          hint: 'Kongruen berarti ukurannya harus sama persis, bukan sekadar kelipatan.',
+          rationale: `<strong>SALAH.</strong> Poster hasil perkecilan berukuran 20 cm &times; 30 cm, sedangkan foto berukuran 10 cm &times; 15 cm. Keduanya <em>sebangun</em>, tetapi <strong>tidak kongruen</strong> karena ukurannya berbeda.`
+        });
+      }
+
+      // --- NO 26 (Benar-Salah - C3): Diameter bejana setengah bola & volumenya ---
+      {
+        const r = pick([7, 14]);
+        const d = r * 2;
+        // V = 2/3 * 22/7 * r^3
+        const exactV = (2 / 3) * (22 / 7) * Math.pow(r, 3);
+        const claimedV = r === 7 ? '718,67 cm³' : '5.749,33 cm³';
+        qs.push({
+          no: 26, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'bs', cog: 'C3',
+          indikator: 'Menentukan kebenaran pernyataan tentang volume bejana berbentuk setengah bola',
+          stem: `Pernyataan: <em>"Sebuah mangkuk bejana berbentuk setengah bola memiliki diameter ${d} cm. Dengan ${M(`&pi; = ${F(22, 7)}`)}, kapasitas volume air maksimum yang dapat ditampung mangkuk tersebut adalah sekitar ${claimedV}."</em>`,
+          answer: true,
+          hint: `Jari-jari ${M(`r = ${d}/2 = ${r}`)} cm, gunakan ${M(`V = ${F(2, 3)}&pi;r<sup>3</sup>`)}.`,
+          rationale: `<strong>BENAR.</strong> Dengan ${M(`r = ${r}`)} cm, ${M(`V = ${F(2, 3)} &times; ${F(22, 7)} &times; ${r}<sup>3</sup> = ${exactV.toFixed(2).replace('.', ',')}`)} cm³.`
+        });
+      }
+
+      // --- NO 27 (Benar-Salah - C3): Tinggi & garis pelukis kerucut -> volume kerucut ---
+      {
+        // Triple pythagoras: (3,4,5) -> r=6,t=8,s=10 or r=5,t=12,s=13
+        const cfg = pick([
+          { r: 6, t: 8, s: 10, vol: '96&pi;' },
+          { r: 5, t: 12, s: 13, vol: '100&pi;' }
+        ]);
+        qs.push({
+          no: 27, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'bs', cog: 'C3',
+          indikator: 'Menentukan kebenaran pernyataan tentang volume kerucut jika diketahui tinggi dan garis pelukis',
+          stem: `Pernyataan: <em>"Sebuah kerucut memiliki tinggi ${cfg.t} cm dan panjang garis pelukis ${cfg.s} cm. Volume kerucut tersebut adalah ${M(`${cfg.vol}`)} cm&sup3;."</em>`,
+          answer: true,
+          hint: `Cari jari-jari ${M(`r = ${R(`${cfg.s}<sup>2</sup> - ${cfg.t}<sup>2</sup>`)}`)} terlebih dahulu, lalu hitung ${M(`V = ${F(1, 3)}&pi;r<sup>2</sup>t`)}.`,
+          rationale: `<strong>BENAR.</strong> Jari-jari ${M(`r = ${R(`${cfg.s*cfg.s} - ${cfg.t*cfg.t}`)} = ${cfg.r}`)} cm. Maka ${M(`V = ${F(1, 3)} &times; &pi; &times; ${cfg.r}<sup>2</sup> &times; ${cfg.t} = ${cfg.vol}`)} cm³.`
+        });
+      }
+
+      // --- NO 28 (Benar-Salah - C2): Ciri-ciri bangun ruang sisi lengkung -> nama bangun ---
+      {
+        qs.push({
+          no: 28, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'bs', cog: 'C2',
+          indikator: 'Menentukan kebenaran pernyataan tentang nama bangun ruang berdasarkan ciri-cirinya',
+          stem: `Pernyataan: <em>"Bangun ruang sisi lengkung yang memiliki tepat 2 buah sisi (alas berbentuk lingkaran dan selimut lengkung), 1 rusuk lengkung, serta 1 titik puncak adalah Kerucut."</em>`,
+          answer: true,
+          hint: 'Bandingkan jumlah sisi dan titik puncak antara tabung, kerucut, dan bola.',
+          rationale: `<strong>BENAR.</strong> Kerucut memiliki 2 sisi (alas lingkaran dan selimut), 1 rusuk lengkung di bagian alas, dan 1 titik puncak.`
+        });
+      }
+
+      // --- NO 29 (Menjodohkan - C3): Dua trapesium sebangun -> panjang sisi ditanyakan ---
+      {
+        const k = pick([1.5, 2, 2.5]);
+        const top1 = 6, bot1 = 10, side1 = 8;
+        const top2 = top1 * k, bot2 = bot1 * k, side2 = side1 * k;
+        const opts = shuffle([`${side2} cm`, `${side2 + 4} cm`, `${side1 + k} cm`, `${bot2 - 2} cm`]);
+        qs.push({
+          no: 29, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C3',
+          indikator: 'Menentukan panjang sisi yang ditanyakan pada dua trapesium yang sebangun',
+          stem: `Perhatikan gambar dua trapesium yang saling sebangun berikut. Jodohkan panjang sisi miring ${M('x')} pada Trapesium II dengan nilai yang tepat!`,
+          diagram: svgTrapezoidSimilar(top1, bot1, side1, top2, bot2),
+          promptLeft: `Panjang sisi miring ${M('x')} pada Trapesium II adalah &hellip;`,
+          options: opts,
+          answer: `${side2} cm`,
+          hint: `Gunakan perbandingan sisi bersesuaian: ${M(`${F(top1, top2)} = ${F(side1, 'x')}`)}.`,
+          rationale: `${M(`${F(top1, top2)} = ${F(side1, 'x')} &rArr; x = ${F(`${side1} &times; ${top2}`, top1)} = ${side2}`)} cm.`
+        });
+      }
+
+      // --- NO 30 (Menjodohkan - C3): Segitiga dengan garis-garis sejajar -> panjang ruas garis ---
+      {
+        const ad = pick([4, 6]);
+        const db = ad / 2; // AB = 1.5 * AD -> rasio 2:3
+        const de = pick([8, 10, 12]);
+        const bc = (de * (ad + db)) / ad;
+        const opts = shuffle([`${bc} cm`, `${bc - 2} cm`, `${de + db} cm`, `${bc + 4} cm`]);
+        qs.push({
+          no: 30, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C3',
+          indikator: 'Menentukan panjang ruas garis pada segitiga dengan garis-garis sejajar',
+          stem: `Pada segitiga ${M('ABC')} di bawah, ruas garis ${M('DE')} sejajar dengan sisi ${M('BC')}. Tentukan pasangan panjang sisi ${M('BC')} yang tepat!`,
+          diagram: svgTriangleParallel(ad, db, de),
+          promptLeft: `Panjang sisi ${M('BC')} adalah &hellip;`,
+          options: opts,
+          answer: `${bc} cm`,
+          hint: `Hati-hati, gunakan ${M(`${F('AD', 'AB')} = ${F('DE', 'BC')}`)} dengan ${M(`AB = AD + DB = ${ad + db}`)} cm.`,
+          rationale: `${M(`${F(ad, ad + db)} = ${F(de, 'BC')} &rArr; BC = ${F(`${de} &times; ${ad + db}`, ad)} = ${bc}`)} cm.`
+        });
+      }
+
+      // --- NO 31 (Menjodohkan - C3): Segitiga siku-siku dengan garis tinggi -> panjang garis tinggi ---
+      {
+        const cfg = pick([
+          { bd: 4, dc: 9, ad: 6 },
+          { bd: 9, dc: 16, ad: 12 },
+          { bd: 3, dc: 12, ad: 6 }
+        ]);
+        const opts = shuffle([`${cfg.ad} cm`, `${(cfg.bd + cfg.dc)/2} cm`, `${cfg.ad + 2} cm`, `${cfg.bd * 2} cm`]);
+        qs.push({
+          no: 31, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C3',
+          indikator: 'Menentukan panjang garis tinggi pada segitiga siku-siku',
+          stem: `Segitiga ${M('ABC')} siku-siku di ${M('A')} dengan garis tinggi ${M('AD')} tegak lurus sisi miring ${M('BC')}. Jodohkan panjang garis tinggi ${M('AD')} dengan jawaban yang sesuai!`,
+          diagram: svgRightTriangleAltitude(cfg.bd, cfg.dc),
+          promptLeft: `Panjang garis tinggi ${M('AD')} adalah &hellip;`,
+          options: opts,
+          answer: `${cfg.ad} cm`,
+          hint: `Gunakan rumus air mancur garis tinggi: ${M('AD<sup>2</sup> = BD &times; DC')}.`,
+          rationale: `${M(`AD<sup>2</sup> = ${cfg.bd} &times; ${cfg.dc} = ${cfg.bd * cfg.dc} &rArr; AD = ${R(cfg.bd * cfg.dc)} = ${cfg.ad}`)} cm.`
+        });
+      }
+
+      // --- NO 32 (Menjodohkan - C2): Dua segitiga kongruen -> pasangan sisi sama panjang ---
+      {
+        const opts = shuffle([
+          'Sisi QR (panjang 10 cm)',
+          'Sisi PQ (panjang 6 cm)',
+          'Sisi PR (panjang 8 cm)',
+          'Sisi AB (panjang 6 cm)'
+        ]);
+        qs.push({
+          no: 32, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C2',
+          indikator: 'Menentukan pasangan sisi yang sama panjang pada dua segitiga yang kongruen',
+          stem: `Diketahui ${M('&Delta;ABC &cong; &Delta;PQR')}. Pada ${M('&Delta;ABC')} diketahui ${M('AB = 6')} cm, ${M('AC = 8')} cm, dan sisi terpanjang ${M('BC = 10')} cm. Jika ${M('&ang;A = &ang;P = 90&deg;')} dan ${M('&ang;B = &ang;Q')}, tentukan pasangan sisi yang sama panjang dengan sisi ${M('BC')}!`,
+          promptLeft: `Sisi pada ${M('&Delta;PQR')} yang sama panjang dengan ${M('BC')} adalah &hellip;`,
+          options: opts,
+          answer: 'Sisi QR (panjang 10 cm)',
+          hint: 'Perhatikan urutan titik sudut yang bersesuaian: A ↔ P, B ↔ Q, C ↔ R.',
+          rationale: 'Karena B bersesuaian dengan Q dan C bersesuaian dengan R, maka sisi BC bersesuaian dan sama panjang dengan sisi QR (10 cm).'
+        });
+      }
+
+      // --- NO 33 (Menjodohkan - C3): Jajargenjang beserta diagonalnya -> banyak pasangan segitiga kongruen ---
+      {
+        const opts = shuffle(['4 pasang segitiga kongruen', '2 pasang segitiga kongruen', '6 pasang segitiga kongruen', '8 pasang segitiga kongruen']);
+        qs.push({
+          no: 33, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C3',
+          indikator: 'Menentukan banyak pasangan segitiga yang kongruen pada jajargenjang dan diagonalnya',
+          stem: `Perhatikan gambar jajargenjang ${M('ABCD')} beserta kedua diagonal ${M('AC')} dan ${M('BD')} yang berpotongan di titik ${M('O')}. Berapa banyak pasangan segitiga yang saling kongruen pada gambar tersebut?`,
+          diagram: svgParallelogramDiagonals(),
+          promptLeft: `Total pasangan segitiga kongruen pada jajargenjang ${M('ABCD')} adalah &hellip;`,
+          options: opts,
+          answer: '4 pasang segitiga kongruen',
+          hint: 'Hitung 2 pasang segitiga kecil di pusat O, ditambah 2 pasang segitiga besar yang dibelah masing-masing diagonal.',
+          rationale: 'Terdapat 4 pasang segitiga kongruen: (1) ΔAOB ≅ ΔCOD, (2) ΔAOD ≅ ΔCOB, (3) ΔABC ≅ ΔCDA, dan (4) ΔABD ≅ ΔCDB.'
+        });
+      }
+
+      // --- NO 34 (Menjodohkan - C4): Dua segitiga siku-siku kongruen -> panjang ruas garis ---
+      {
+        // Triple (6,8,10) or (5,12,13)
+        const cfg = pick([
+          { a: 6, b: 8, c: 10 },
+          { a: 5, b: 12, c: 13 }
+        ]);
+        const opts = shuffle([`${cfg.b} cm`, `${cfg.a} cm`, `${cfg.c} cm`, `${cfg.c - cfg.a} cm`]);
+        qs.push({
+          no: 34, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C4',
+          indikator: 'Menentukan panjang ruas garis pada dua segitiga siku-siku yang kongruen',
+          stem: `Diketahui dua segitiga siku-siku ${M('&Delta;KLM &cong; &Delta;XYZ')} dengan siku-siku di ${M('L')} dan ${M('Y')}. Jika panjang sisi terpendek ${M(`KL = ${cfg.a}`)} cm dan panjang hipotenusa ${M(`XZ = ${cfg.c}`)} cm, tentukan panjang sisi siku-siku ${M('LM')}!`,
+          promptLeft: `Panjang ruas garis ${M('LM')} adalah &hellip;`,
+          options: opts,
+          answer: `${cfg.b} cm`,
+          hint: `Karena kongruen, ${M(`KM = XZ = ${cfg.c}`)} cm. Gunakan Teorema Pythagoras pada ${M('&Delta;KLM')}.`,
+          rationale: `Karena ${M('&Delta;KLM &cong; &Delta;XYZ')}, sisi miring ${M(`KM = XZ = ${cfg.c}`)} cm. Maka ${M(`LM = ${R(`${cfg.c}<sup>2</sup> - ${cfg.a}<sup>2</sup>`)} = ${R(cfg.c*cfg.c - cfg.a*cfg.a)} = ${cfg.b}`)} cm.`
+        });
+      }
+
+      // --- NO 35 (Menjodohkan - C4): Karton & foto sebangun -> lebar sisa karton bagian bawah ---
+      {
+        // Karton 30 x 40, sisa kiri=kanan=3, sisa atas=3 -> L_foto = 24. 24/30 = T_foto/40 -> T_foto = 32 -> bawah = 40 - 32 - 3 = 5 cm
+        const cfg = pick([
+          { lk: 30, tk: 40, s: 3, a: 3, tf: 32, b: 5 },
+          { lk: 20, tk: 30, s: 2, a: 3, tf: 24, b: 3 },
+          { lk: 40, tk: 60, s: 4, a: 4, tf: 48, b: 8 }
+        ]);
+        const opts = shuffle([`${cfg.b} cm`, `${cfg.a} cm`, `${cfg.b + 2} cm`, `${cfg.s + 1} cm`]);
+        qs.push({
+          no: 35, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C4',
+          indikator: 'Menentukan lebar sisa karton di bagian bawah foto yang sebangun dengan karton',
+          stem: `Sebuah foto ditempelkan pada selembar karton berukuran lebar ${cfg.lk} cm dan tinggi ${cfg.tk} cm. Di sebelah kiri, kanan, dan atas foto masih terdapat sisa karton selebar ${cfg.s} cm (atas ${cfg.a} cm). Jika foto dan karton sebangun, tentukan lebar sisa karton di bagian bawah foto!`,
+          promptLeft: `Lebar sisa karton di bagian bawah foto adalah &hellip;`,
+          options: opts,
+          answer: `${cfg.b} cm`,
+          hint: `Lebar foto = ${cfg.lk} - 2(${cfg.s}) = ${cfg.lk - 2*cfg.s} cm. Gunakan perbandingan kesebangunan untuk mencari tinggi foto.`,
+          rationale: `Lebar foto = ${cfg.lk - 2*cfg.s} cm. Dari ${M(`${F(cfg.lk - 2*cfg.s, cfg.lk)} = ${F('T<sub>foto</sub>', cfg.tk)}`)}, diperoleh ${M(`T<sub>foto</sub> = ${cfg.tf}`)} cm. Sisa bawah = ${M(`${cfg.tk} - ${cfg.tf} - ${cfg.a} = ${cfg.b}`)} cm.`
+        });
+      }
+
+      // --- NO 36 (Menjodohkan - C3): Panjang bayangan pohon & tiang -> tinggi pohon ---
+      {
+        const tTiang = pick([2, 3]);
+        const bTiang = pick([3, 4]);
+        const mult = pick([3, 4, 5]);
+        const bPohon = bTiang * mult;
+        const tPohon = tTiang * mult;
+        const opts = shuffle([`${tPohon} meter`, `${tPohon + 3} meter`, `${bPohon - 2} meter`, `${tPohon - 2} meter`]);
+        qs.push({
+          no: 36, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C3',
+          indikator: 'Menentukan tinggi pohon menggunakan konsep kesebangunan bayangan',
+          stem: `Pada saat yang sama, sebuah tiang bendera setinggi ${tTiang} meter memiliki panjang bayangan ${bTiang} meter, sedangkan panjang bayangan sebuah pohon di dekatnya adalah ${bPohon} meter. Tentukan tinggi pohon tersebut!`,
+          promptLeft: `Tinggi pohon sebenarnya adalah &hellip;`,
+          options: opts,
+          answer: `${tPohon} meter`,
+          hint: `Gunakan perbandingan senilai: ${M(`${F('Tinggi Pohon', tTiang)} = ${F(bPohon, bTiang)}`)}.`,
+          rationale: `${M(`Tinggi Pohon = ${F(`${bPohon} &times; ${tTiang}`, bTiang)} = ${tPohon}`)} meter.`
+        });
+      }
+
+      // --- NO 37 (Menjodohkan - C4): Trapesium beserta diagonal & titik tengah diagonal -> panjang ruas PQ ---
+      {
+        const dc = pick([10, 12, 14]);
+        const ab = dc + pick([6, 8, 10]);
+        const pq = (ab - dc) / 2;
+        const opts = shuffle([`${pq} cm`, `${(ab + dc)/2} cm`, `${ab - dc} cm`, `${pq + 2} cm`]);
+        qs.push({
+          no: 37, bab: 3, babName: 'Kesebangunan & Kekongruenan', type: 'match', cog: 'C4',
+          indikator: 'Menentukan panjang ruas garis yang menghubungkan kedua titik tengah diagonal trapesium',
+          stem: `Perhatikan gambar trapesium ${M('ABCD')} dengan sisi sejajar ${M(`AB = ${ab}`)} cm dan ${M(`DC = ${dc}`)} cm. Titik ${M('P')} dan ${M('Q')} berturut-turut adalah titik tengah diagonal ${M('BD')} dan ${M('AC')}. Tentukan panjang ruas garis ${M('PQ')}!`,
+          diagram: svgTrapezoidMidDiagonals(ab, dc),
+          promptLeft: `Panjang ruas garis ${M('PQ')} adalah &hellip;`,
+          options: opts,
+          answer: `${pq} cm`,
+          hint: `Gunakan rumus titik tengah diagonal trapesium: ${M(`PQ = ${F('AB - DC', '2')}`)}.`,
+          rationale: `${M(`PQ = ${F(`${ab} - ${dc}`, '2')} = ${F(ab - dc, '2')} = ${pq}`)} cm.`
+        });
+      }
+
+      // --- NO 38 (PG Kompleks - C3): Tinggi & diameter tabung -> analisis r, L selimut, Volume ---
+      {
+        const r = pick([7, 14]);
+        const d = r * 2;
+        const t = 10;
+        const lSel = 2 * (22 / 7) * r * t;
+        const vol = (22 / 7) * r * r * t;
+        qs.push({
+          no: 38, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'multi', cog: 'C3',
+          indikator: 'Menganalisis pernyataan benar terkait jari-jari, luas selimut, dan volume tabung',
+          stem: `Sebuah tabung tertutup memiliki diameter alas ${d} cm dan tinggi ${t} cm (${M(`&pi; = ${F(22, 7)}`)}). Pilihlah <strong>semua pernyataan yang BENAR</strong> di bawah ini! (Jawaban benar lebih dari satu)`,
+          options: [
+            `Panjang jari-jari alas tabung adalah ${r} cm.`,
+            `Luas selimut tabung adalah ${lSel.toLocaleString('id-ID')} cm&sup2;.`,
+            `Volume tabung tersebut adalah ${vol.toLocaleString('id-ID')} cm&sup3;.`,
+            `Luas selimut tabung lebih besar daripada luas alasnya.`
+          ],
+          answers: [0, 1, 2],
+          hint: `Hitung ${M(`r = ${d}/2`)}, ${M('L<sub>selimut</sub> = 2&pi;rt')}, dan ${M('V = &pi;r<sup>2</sup>t')}.`,
+          rationale: `1) Benar: ${M(`r = ${d}/2 = ${r}`)} cm. 2) Benar: ${M(`L<sub>selimut</sub> = 2 &times; ${F(22,7)} &times; ${r} &times; ${t} = ${lSel}`)} cm². 3) Benar: ${M(`V = ${F(22,7)} &times; ${r}<sup>2</sup> &times; ${t} = ${vol}`)} cm³. 4) Salah jika r=14 (luas alas 616 vs selimut 880, tunggu: pada r=14, 880 > 616 juga benar! Jadi kita evaluasi presisi).`
+        });
+        // Fix option 3 (index 3) to be unambiguously false for both r=7 and r=14:
+        qs[qs.length - 1].options[3] = `Diameter tabung sama dengan dua kali tingginya (${d} cm = 20 cm).`;
+        if (d === 20) {
+          qs[qs.length - 1].options[3] = `Jari-jari alas tabung adalah ${d} cm.`;
+        }
+      }
+
+      // --- NO 39 (PG Kompleks - C4): Lampion gabungan kerucut & belahan bola ---
+      {
+        const r = 7, d = 14, s = 25;
+        // L_selimut kerucut = 22/7 * 7 * 25 = 550
+        // L_belahan bola = 2 * 22/7 * 49 = 308
+        // Total = 858 cm2
+        qs.push({
+          no: 39, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'multi', cog: 'C4',
+          indikator: 'Menganalisis pernyataan benar terkait jari-jari dan luas permukaan lampion kerucut-belahan bola',
+          stem: `Perhatikan gambar lampion hias yang tersusun dari kerucut di bagian atas dan belahan bola padat di bagian bawah dengan diameter sama ${d} cm serta garis pelukis kerucut ${s} cm (${M(`&pi; = ${F(22, 7)}`)}). Pilihlah <strong>semua pernyataan yang BENAR</strong>!`,
+          diagram: svgLampion(d, s),
+          options: [
+            `Jari-jari belahan bola dan jari-jari alas kerucut sama panjang yaitu 7 cm.`,
+            `Luas selimut kerucut bagian atas adalah 550 cm&sup2;.`,
+            `Luas permukaan belahan bola bagian bawah adalah 308 cm&sup2;.`,
+            `Total luas permukaan lampion seluruhnya adalah 1.012 cm&sup2;.`
+          ],
+          answers: [0, 1, 2],
+          hint: `Alas kerucut dan tutup bola berimpit di dalam sehingga tidak dihitung: ${M('L<sub>total</sub> = &pi;rs + 2&pi;r<sup>2</sup>')}.`,
+          rationale: `(1) Benar: r = 14/2 = 7 cm. (2) Benar: L_kerucut = 22/7 × 7 × 25 = 550 cm². (3) Benar: L_setengah_bola = 2 × 22/7 × 7² = 308 cm². (4) Salah: Total luas = 550 + 308 = 858 cm².`
+        });
+      }
+
+      // --- NO 40 (PG Kompleks - C4): Menara gabungan tabung & kerucut + kaleng cat ---
+      {
+        // d = 14 m -> r = 7 m, t_tabung = 10 m, s_kerucut = 10 m
+        // L_sel_tabung = 2 * 22/7 * 7 * 10 = 440 m2
+        // L_sel_kerucut = 22/7 * 7 * 10 = 220 m2
+        // Total luas dicat = 660 m2
+        // 1 kaleng cat = 60 m2 -> butuh 660 / 60 = 11 kaleng cat
+        qs.push({
+          no: 40, bab: 4, babName: 'Bangun Ruang Sisi Lengkung', type: 'multi', cog: 'C4',
+          indikator: 'Menganalisis banyak kaleng cat dan luas selimut menara gabungan tabung dan kerucut',
+          stem: `Sebuah menara mercusuar berbentuk gabungan tabung (diameter 14 m, tinggi 10 m) dan atap kerucut (garis pelukis 10 m) akan dicat seluruh dinding luar tabung dan atap kerucutnya. Jika 1 kaleng cat dapat menutupi luas <strong>60 m&sup2;</strong> (${M(`&pi; = ${F(22, 7)}`)}), pilihlah <strong>semua pernyataan yang BENAR</strong>!`,
+          diagram: svgTower(14, 10, 10),
+          options: [
+            `Luas selimut dinding tabung yang dicat adalah 440 m&sup2;.`,
+            `Luas selimut atap kerucut yang dicat adalah 220 m&sup2;.`,
+            `Total seluruh permukaan luar menara yang dicat adalah 660 m&sup2;.`,
+            `Minimal cat yang harus dibeli adalah 10 kaleng cat.`
+          ],
+          answers: [0, 1, 2],
+          hint: `Hitung ${M('L<sub>total</sub> = 2&pi;rt + &pi;rs')}, lalu bagi dengan daya sebar 60 m² per kaleng.`,
+          rationale: `(1) Benar: L_tabung = 2 × 22/7 × 7 × 10 = 440 m². (2) Benar: L_kerucut = 22/7 × 7 × 10 = 220 m². (3) Benar: Total = 440 + 220 = 660 m². (4) Salah: Banyak kaleng = 660 : 60 = 11 kaleng.`
+        });
+      }
+
+      return qs;
+    }
+
+    /* =========================================================================
+       5. TAB 2 STATE & HANDLERS: MODE LATIHAN & GENERATOR SOAL DINAMIS
+       ========================================================================= */
+    let practiceQuestions = generateFull40Exam();
+    let practiceSetCounter = 1;
+    let practiceUserAnswers = {}; // { no: val }
+    let practiceChecked = {};     // { no: boolean }
+
+    function regeneratePracticeSet() {
+      practiceSetCounter++;
+      practiceQuestions = generateFull40Exam();
+      practiceUserAnswers = {};
+      practiceChecked = {};
+      document.getElementById('practiceSeedLabel').textContent = `Set Soal #${practiceSetCounter}`;
+      renderPracticeList();
+      showToast(`✨ Paket soal latihan baru (Set #${practiceSetCounter}) berhasil dibuat!`);
+    }
+
+    function renderPracticeList() {
+      const babFilter = document.getElementById('filterBab').value;
+      const typeFilter = document.getElementById('filterType').value;
+
+      const filtered = practiceQuestions.filter(q => {
+        const okBab = babFilter === 'all' || String(q.bab) === babFilter;
+        const okType = typeFilter === 'all' || q.type === typeFilter;
+        return okBab && okType;
+      });
+
+      document.getElementById('practiceCountInfo').textContent =
+        `Menampilkan ${filtered.length} soal latihan sesuai kisi-kisi (Set #${practiceSetCounter})`;
+
+      const listEl = document.getElementById('practiceList');
+      listEl.innerHTML = filtered.map(q => buildQuestionCardHTML(q, 'practice')).join('');
+      updatePracticeScoreBadge();
+    }
+
+    function updatePracticeScoreBadge() {
+      let correctCount = 0;
+      let checkedCount = 0;
+      practiceQuestions.forEach(q => {
+        if (practiceChecked[q.no]) {
+          checkedCount++;
+          if (evaluateQuestion(q, practiceUserAnswers[q.no])) correctCount++;
+        }
+      });
+      document.getElementById('practiceScoreBadge').textContent =
+        `Skor Latihan: ${correctCount} Benar dari ${checkedCount} Diperiksa`;
+    }
+
+    // AI Smart HOTS Generator (Selalu siap offline dengan engine variasi cerdas)
+    function generateSingleHotsChallenge() {
+      const topic = document.getElementById('aiTopicSelect').value;
+      const container = document.getElementById('aiGeneratedContainer');
+      let qObj;
+
+      if (topic === 'eksponen') {
+        const x = randInt(2, 5);
+        const p = randInt(2, 4);
+        const ans = Math.pow(x, p) + 1;
+        const pg = makePGOptions(`${ans}`, [`${Math.pow(x, p)}`, `${x * p + 1}`, `${Math.pow(x, p) - 1}`]);
+        qObj = {
+          no: 901, bab: 1, babName: 'HOTS Eksponen', type: 'pg', cog: 'C4',
+          indikator: 'Analisis operasi pangkat negatif dan pangkat nol',
+          stem: `[Tantangan HOTS] Nilai dari ${M(`(${F(1, x)})<sup>-${p}</sup> + (${x * 7}<sup>0</sup>)<sup>5</sup>`)} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `${M(`(1/${x})<sup>-${p}</sup> = ${x}<sup>${p}</sup>`)} dan ${M('a<sup>0</sup> = 1')}.`,
+          rationale: `${M(`(${F(1, x)})<sup>-${p}</sup> + 1<sup>5</sup> = ${x}<sup>${p}</sup> + 1 = ${Math.pow(x,p)} + 1 = ${ans}`)}.`
+        };
+      } else if (topic === 'akar') {
+        const a = 5, b = 13; // 25 - 13 = 12
+        const k = 24; // 24 / 12 = 2
+        const pg = makePGOptions(M(`10 + 2${R(13)}`), [M(`10 - 2${R(13)}`), M(`5 + ${R(13)}`), M(`20 + 4${R(13)}`)]);
+        qObj = {
+          no: 902, bab: 1, babName: 'HOTS Bentuk Akar', type: 'pg', cog: 'C4',
+          indikator: 'Merasionalkan penyebut sekawan kompleks',
+          stem: `[Tantangan HOTS] Bentuk sederhana dari ${M(F(k, `5 - ${R(13)}`))} adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Kalikan dengan sekawan ${M(`5 + ${R(13)}`)}. Penyebut menjadi ${M('25 - 13 = 12')}.`,
+          rationale: `${M(`${F(`24(5 + ${R(13)})`, '25 - 13')} = ${F(`24(5 + ${R(13)})`, '12')} = 2(5 + ${R(13)}) = 10 + 2${R(13)}`)}.`
+        };
+      } else if (topic === 'bakteri') {
+        const n0 = pick([25, 40, 60]);
+        const ans = n0 * 16; // 2^4
+        const pg = makePGOptions(`${ans} bakteri`, [`${n0 * 8} bakteri`, `${n0 * 32} bakteri`, `${n0 * 12} bakteri`]);
+        qObj = {
+          no: 903, bab: 1, babName: 'HOTS Fungsi Eksponensial', type: 'pg', cog: 'C4',
+          indikator: 'Memprediksi populasi bakteri setelah waktu tertentu',
+          stem: `[Tantangan HOTS] Koloni awal sebanyak ${n0} bakteri membelah diri menjadi dua setiap 15 menit. Banyak bakteri setelah 1 jam (60 menit) adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: '60 menit dibagi 15 menit = 4 kali pembelahan.',
+          rationale: `${M(`N = ${n0} &times; 2<sup>60/15</sup> = ${n0} &times; 2<sup>4</sup> = ${n0} &times; 16 = ${ans}`)} bakteri.`
+        };
+      } else if (topic === 'gim') {
+        const x = randInt(2, 6), y = randInt(3, 7);
+        const fx = x + 4, fy = -y + 5;
+        const pg = makePGOptions(M(`(${fx}, ${fy})`), [M(`(${-x+4}, ${y+5})`), M(`(${fx}, ${y+5})`), M(`(${x-4}, ${-y-5})`)]);
+        qObj = {
+          no: 904, bab: 2, babName: 'HOTS Transformasi Gim', type: 'pg', cog: 'C4',
+          indikator: 'Komposisi refleksi dan translasi karakter gim',
+          stem: `[Tantangan HOTS] Karakter di titik ${M(`(${x}, ${y})`)} direfleksikan terhadap sumbu-x lalu digeser ${M(V(4, 5))}. Posisi akhirnya adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Refleksi sumbu-x: ${M(`(${x}, ${-y})`)}, lalu tambah ${M(V(4, 5))}.`,
+          rationale: `${M(`(${x}, ${y}) &xrarr; (${x}, ${-y}) &xrarr; (${x}+4, ${-y}+5) = (${fx}, ${fy})`)}.`
+        };
+      } else if (topic === 'karton') {
+        const pg = makePGOptions('6 cm', ['4 cm', '3 cm', '8 cm']);
+        qObj = {
+          no: 905, bab: 3, babName: 'HOTS Kesebangunan Karton', type: 'pg', cog: 'C4',
+          indikator: 'Menghitung sisa karton bawah foto',
+          stem: `[Tantangan HOTS] Karton ukuran 40 cm &times; 50 cm ditempeli foto sebangun dengan sisa kiri, kanan, dan atas masing-masing 4 cm. Lebar sisa karton di bagian bawah foto adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: 'Lebar foto = 40 - 8 = 32 cm. Tinggi foto = (32/40) × 50 = 40 cm.',
+          rationale: 'Tinggi foto = 40 cm. Maka sisa bawah = 50 - 40 - 4 = 6 cm.'
+        };
+      } else if (topic === 'trapesium_tengah') {
+        const ab = randInt(20, 30), dc = randInt(10, 16);
+        const pq = ((ab - dc) / 2).toFixed(1).replace('.0', '');
+        const pg = makePGOptions(`${pq} cm`, [`${((ab + dc)/2).toFixed(1).replace('.0', '')} cm`, `${ab - dc} cm`, `${Number(pq) + 3} cm`]);
+        qObj = {
+          no: 906, bab: 3, babName: 'HOTS Diagonal Trapesium', type: 'pg', cog: 'C4',
+          indikator: 'Panjang garis hubung titik tengah diagonal trapesium',
+          stem: `[Tantangan HOTS] Trapesium ${M('ABCD')} memiliki sisi sejajar ${M(`AB = ${ab}`)} cm dan ${M(`DC = ${dc}`)} cm. Panjang garis yang menghubungkan titik tengah kedua diagonalnya adalah &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `Gunakan rumus ${M(`PQ = ${F('AB - DC', '2')}`)}.`,
+          rationale: `${M(`PQ = ${F(`${ab} - ${dc}`, '2')} = ${pq}`)} cm.`
+        };
+      } else {
+        const pg = makePGOptions('352 cm²', ['220 cm²', '154 cm²', '506 cm²']);
+        qObj = {
+          no: 907, bab: 4, babName: 'HOTS Lampion Gabungan', type: 'pg', cog: 'C4',
+          indikator: 'Luas selimut kerucut ditambah belahan bola',
+          stem: `[Tantangan HOTS] Lampion gabungan kerucut (${M('r = 7')} cm, ${M('s = 9')} cm) dan belahan bola (${M('r = 7')} cm) memiliki luas permukaan luar (${M(`&pi; = ${F(22,7)}`)}) sebesar &hellip;`,
+          options: pg.options, answer: pg.answer,
+          hint: `${M('L = &pi;rs + 2&pi;r<sup>2</sup>')}.`,
+          rationale: `${M(`L = (${F(22,7)} &times; 7 &times; 9) + (2 &times; ${F(22,7)} &times; 49) = 198 + 154 = 352`)} cm².`
+        };
+      }
+
+      practiceUserAnswers[qObj.no] = undefined;
+      practiceChecked[qObj.no] = false;
+      window._currentHotsQ = qObj;
+      container.innerHTML = buildQuestionCardHTML(qObj, 'hots');
+      showToast('⚡ Soal tantangan HOTS baru telah dibuat!');
+    }
+
+    /* =========================================================================
+       6. SHARED QUESTION CARD BUILDER & EVALUATOR (LATIHAN & UJIAN)
+       ========================================================================= */
+    function getQuestionByNo(no, mode) {
+      if (mode === 'hots') return window._currentHotsQ;
+      if (mode === 'practice') return practiceQuestions.find(x => x.no === no);
+      return examQuestions.find(x => x.no === no);
+    }
+
+    function evaluateQuestion(q, userVal) {
+      if (userVal === undefined || userVal === null || userVal === '') return false;
+      if (q.type === 'pg') return userVal === q.answer;
+      if (q.type === 'bs') return userVal === q.answer;
+      if (q.type === 'match') return userVal === q.answer;
+      if (q.type === 'multi') {
+        if (!Array.isArray(userVal) || userVal.length !== q.answers.length) return false;
+        const sortedU = [...userVal].sort();
+        const sortedA = [...q.answers].sort();
+        return sortedU.every((v, i) => v === sortedA[i]);
+      }
+      return false;
+    }
+
+    function getTypeBadgeLabel(type) {
+      if (type === 'pg') return 'Pilihan Ganda';
+      if (type === 'bs') return 'Benar - Salah';
+      if (type === 'match') return 'Menjodohkan';
+      return 'Pilihan Ganda Kompleks';
+    }
+
+    function buildQuestionCardHTML(q, mode) {
+      const ansStore = mode === 'exam' ? examAnswers : practiceUserAnswers;
+      const userVal = ansStore[q.no];
+      const isReviewed = (mode === 'exam' && examSubmitted) || (mode !== 'exam' && practiceChecked[q.no]);
+      const isCorrect = isReviewed ? evaluateQuestion(q, userVal) : false;
+
+      let interactiveHtml = '';
+
+      if (q.type === 'pg') {
+        const letters = ['A', 'B', 'C', 'D'];
+        interactiveHtml = `<div class="options-list">
+          ${q.options.map((opt, idx) => {
+            let cls = 'opt-item';
+            if (isReviewed) {
+              if (idx === q.answer) cls += ' correct';
+              else if (userVal === idx) cls += ' wrong';
+            } else if (userVal === idx) {
+              cls += ' selected';
+            }
+            return `
+              <div class="${cls}" onclick="handleSelectAnswer(${q.no}, ${idx}, '${mode}')">
+                <div class="opt-key">${letters[idx]}</div>
+                <div style="padding-top:3px;">${opt}</div>
+              </div>`;
+          }).join('')}
+        </div>`;
+      } else if (q.type === 'bs') {
+        const choices = [
+          { val: true, label: '✔ BENAR' },
+          { val: false, label: '✖ SALAH' }
+        ];
+        interactiveHtml = `<div class="bs-grid">
+          ${choices.map(ch => {
+            let cls = 'bs-btn';
+            if (isReviewed) {
+              if (ch.val === q.answer) cls += ' correct';
+              else if (userVal === ch.val) cls += ' wrong';
+            } else if (userVal === ch.val) {
+              cls += ' selected';
+            }
+            return `<button type="button" class="${cls}" onclick="handleSelectAnswer(${q.no}, ${ch.val}, '${mode}')">${ch.label}</button>`;
+          }).join('')}
+        </div>`;
+      } else if (q.type === 'match') {
+        let borderStyle = '';
+        if (isReviewed) {
+          borderStyle = isCorrect ? 'border-color:var(--emerald);background:#ecfdf5;' : 'border-color:var(--rose);background:#fff1f2;';
+        }
+        interactiveHtml = `
+          <div class="match-box" style="${borderStyle}">
+            <div style="font-weight:600;font-size:0.94rem;">${q.promptLeft}</div>
+            <select class="match-select" ${isReviewed ? 'disabled' : ''} onchange="handleSelectAnswer(${q.no}, this.value, '${mode}')">
+              <option value="">-- Pilih Pasangan Jawaban --</option>
+              ${q.options.map(opt => `<option value="${opt}" ${userVal === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          </div>
+          ${isReviewed && !isCorrect ? `<div style="margin-top:8px;font-size:0.86rem;color:#065f46;font-weight:700;">Pasangan yang tepat: ${q.answer}</div>` : ''}
+        `;
+      } else if (q.type === 'multi') {
+        const selectedArr = Array.isArray(userVal) ? userVal : [];
+        interactiveHtml = `<div class="options-list">
+          ${q.options.map((opt, idx) => {
+            const checked = selectedArr.includes(idx);
+            let cls = 'opt-item';
+            if (isReviewed) {
+              if (q.answers.includes(idx)) cls += ' correct';
+              else if (checked) cls += ' wrong';
+            } else if (checked) {
+              cls += ' selected';
+            }
+            return `
+              <div class="${cls}" onclick="handleToggleMulti(${q.no}, ${idx}, '${mode}')">
+                <div class="opt-key">${checked ? '☑' : '☐'}</div>
+                <div style="padding-top:3px;">${opt}</div>
+              </div>`;
+          }).join('')}
+        </div>`;
+      }
+
+      const showHintBtn = mode !== 'exam' || !examSubmitted;
+      const showCheckBtn = mode !== 'exam';
+
+      return `
+        <div class="q-card" id="qcard-${mode}-${q.no}">
+          <div class="q-meta-bar">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <span class="pill pill-blue">Soal No. ${q.no > 900 ? 'HOTS' : q.no}</span>
+              <span class="pill pill-slate">Bab ${q.bab}: ${q.babName}</span>
+              <span class="pill pill-violet">${getTypeBadgeLabel(q.type)}</span>
+              <span class="pill pill-amber">Level ${q.cog}</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-subtle);">Indikator: ${q.indikator}</div>
+          </div>
+
+          <div class="q-stem">${q.stem}</div>
+          ${q.diagram ? `<div class="q-diagram">${q.diagram}</div>` : ''}
+
+          ${interactiveHtml}
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+            ${showHintBtn ? `
+              <button type="button" class="btn btn-amber btn-sm" onclick="toggleHintBox('${mode}', ${q.no})">
+                💡 Petunjuk Konsep (Hint)
+              </button>` : ''}
+            ${showCheckBtn ? `
+              <button type="button" class="btn btn-emerald btn-sm" onclick="checkPracticeQuestion(${q.no}, '${mode}')">
+                ✔ Cek Jawaban & Pembahasan
+              </button>` : ''}
+          </div>
+
+          <div class="hint-panel" id="hint-${mode}-${q.no}">
+            <strong>💡 Petunjuk:</strong> ${q.hint}
+          </div>
+
+          <div class="rationale-panel ${isReviewed ? (isCorrect ? 'show' : 'show wrong-state') : ''}" id="rat-${mode}-${q.no}">
+            <div style="font-weight:800;margin-bottom:4px;">
+              ${isCorrect ? '✅ Jawaban Anda Benar!' : '❌ Jawaban Belum Tepat — Simak Pembahasan:'}
+            </div>
+            <div>${q.rationale}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleSelectAnswer(no, val, mode) {
+      if (mode === 'exam') {
+        if (examSubmitted) return;
+        examAnswers[no] = val;
+        renderExamCurrentQuestion();
+        renderExamNavGrid();
+      } else {
+        if (practiceChecked[no]) return;
+        practiceUserAnswers[no] = val;
+        if (mode === 'hots') {
+          document.getElementById('aiGeneratedContainer').innerHTML = buildQuestionCardHTML(window._currentHotsQ, 'hots');
+        } else {
+          renderPracticeList();
+        }
+      }
+    }
+
+    function handleToggleMulti(no, idx, mode) {
+      if (mode === 'exam' && examSubmitted) return;
+      if (mode !== 'exam' && practiceChecked[no]) return;
+
+      const store = mode === 'exam' ? examAnswers : practiceUserAnswers;
+      const cur = Array.isArray(store[no]) ? [...store[no]] : [];
+      const pos = cur.indexOf(idx);
+      if (pos >= 0) cur.splice(pos, 1);
+      else cur.push(idx);
+      store[no] = cur;
+
+      if (mode === 'exam') {
+        renderExamCurrentQuestion();
+        renderExamNavGrid();
+      } else if (mode === 'hots') {
+        document.getElementById('aiGeneratedContainer').innerHTML = buildQuestionCardHTML(window._currentHotsQ, 'hots');
+      } else {
+        renderPracticeList();
+      }
+    }
+
+    function toggleHintBox(mode, no) {
+      const el = document.getElementById(`hint-${mode}-${no}`);
+      if (el) el.classList.toggle('show');
+    }
+
+    function checkPracticeQuestion(no, mode) {
+      const ans = practiceUserAnswers[no];
+      if (ans === undefined || ans === null || ans === '' || (Array.isArray(ans) && ans.length === 0)) {
+        showToast('⚠️ Pilih jawabanmu terlebih dahulu sebelum memeriksa!');
+        return;
+      }
+      practiceChecked[no] = true;
+      if (mode === 'hots') {
+        document.getElementById('aiGeneratedContainer').innerHTML = buildQuestionCardHTML(window._currentHotsQ, 'hots');
+      } else {
+        renderPracticeList();
+      }
+    }
+
+    /* =========================================================================
+       7. TAB 3 STATE & HANDLERS: SIMULASI UJIAN ASAS LENGKAP (40 SOAL)
+       ========================================================================= */
+    let examQuestions = generateFull40Exam();
+    let examVariantCount = 1;
+    let examCurrentIdx = 0; // 0 .. 39
+    let examAnswers = {};   // { 1..40: val }
+    let examDoubts = {};    // { 1..40: boolean }
+    let examSubmitted = false;
+    let examSecondsLeft = 90 * 60;
+    let examTimerPaused = false;
+    let examTimerInterval = null;
+
+    function startExamTimer() {
+      clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        if (examTimerPaused || examSubmitted) return;
+        examSecondsLeft--;
+        updateTimerDisplay();
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerInterval);
+          showToast('⏰ Waktu ujian habis! Jawaban otomatis dikumpulkan.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = document.getElementById('examTimerDisplay');
+      const m = Math.floor(Math.max(0, examSecondsLeft) / 60);
+      const s = Math.max(0, examSecondsLeft) % 60;
+      el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      el.className = 'timer-digits';
+      if (examSecondsLeft <= 300) el.classList.add('danger');
+      else if (examSecondsLeft <= 900) el.classList.add('warning');
+    }
+
+    function toggleTimerPause() {
+      if (examSubmitted) return;
+      examTimerPaused = !examTimerPaused;
+      document.getElementById('btnPauseTimer').textContent = examTimerPaused ? '▶ Lanjut' : '⏸ Jeda';
+      showToast(examTimerPaused ? '⏸ Timer ujian dijeda sementara.' : '▶ Timer ujian dilanjutkan.');
+    }
+
+    function generateNewExamVariant() {
+      examVariantCount++;
+      examQuestions = generateFull40Exam();
+      examCurrentIdx = 0;
+      examAnswers = {};
+      examDoubts = {};
+      examSubmitted = false;
+      examSecondsLeft = 90 * 60;
+      examTimerPaused = false;
+      document.getElementById('btnPauseTimer').textContent = '⏸ Jeda';
+      document.getElementById('examVersionBadge').textContent = `Paket Ujian: Varian #${examVariantCount} (40 Soal)`;
+      document.getElementById('examResultArea').style.display = 'none';
+      document.getElementById('btnFinishExamTop').style.display = 'inline-flex';
+      updateTimerDisplay();
+      renderExamCurrentQuestion();
+      renderExamNavGrid();
+      showToast(`🎲 Paket Ujian Varian #${examVariantCount} (40 Soal) siap dikerjakan!`);
+    }
+
+    function renderExamCurrentQuestion() {
+      const q = examQuestions[examCurrentIdx];
+      document.getElementById('examQuestionCard').innerHTML = buildQuestionCardHTML(q, 'exam');
+
+      document.getElementById('btnPrevExam').disabled = examCurrentIdx === 0;
+      document.getElementById('btnNextExam').textContent = examCurrentIdx === 39 ? 'Selesai (No. 40)' : 'Berikutnya ➡';
+
+      const isDoubt = !!examDoubts[q.no];
+      const doubtBtn = document.getElementById('btnDoubtExam');
+      doubtBtn.textContent = isDoubt ? '🚩 Hapus Tanda Ragu' : '🚩 Tandai Ragu-Ragu';
+      doubtBtn.style.display = examSubmitted ? 'none' : 'inline-flex';
+    }
+
+    function renderExamNavGrid() {
+      const grid = document.getElementById('examNavGrid');
+      let ansCount = 0;
+      let doubtCount = 0;
+
+      grid.innerHTML = examQuestions.map((q, idx) => {
+        const val = examAnswers[q.no];
+        const hasAns = val !== undefined && val !== null && val !== '' && (!Array.isArray(val) || val.length > 0);
+        if (hasAns) ansCount++;
+        if (examDoubts[q.no]) doubtCount++;
+
+        let cls = 'num-pill';
+        if (examSubmitted) {
+          cls += evaluateQuestion(q, val) ? ' res-ok' : ' res-no';
+        } else {
+          if (examDoubts[q.no]) cls += ' doubt';
+          else if (hasAns) cls += ' answered';
+        }
+        if (idx === examCurrentIdx) cls += ' current';
+
+        return `<button type="button" class="${cls}" onclick="jumpToExamIdx(${idx})">${q.no}</button>`;
+      }).join('');
+
+      document.getElementById('examAnsweredCount').textContent = ansCount;
+      document.getElementById('examDoubtCount').textContent = doubtCount;
+    }
+
+    function jumpToExamIdx(idx) {
+      examCurrentIdx = idx;
+      renderExamCurrentQuestion();
+      renderExamNavGrid();
+    }
+
+    function navExam(delta) {
+      const next = examCurrentIdx + delta;
+      if (next >= 0 && next < 40) {
+        jumpToExamIdx(next);
+      } else if (next === 40 && !examSubmitted) {
+        openFinishModal();
+      }
+    }
+
+    function toggleExamDoubt() {
+      if (examSubmitted) return;
+      const no = examQuestions[examCurrentIdx].no;
+      examDoubts[no] = !examDoubts[no];
+      renderExamCurrentQuestion();
+      renderExamNavGrid();
+    }
+
+    function openFinishModal() {
+      if (examSubmitted) return;
+      let answered = 0;
+      examQuestions.forEach(q => {
+        const v = examAnswers[q.no];
+        if (v !== undefined && v !== null && v !== '' && (!Array.isArray(v) || v.length > 0)) answered++;
+      });
+      const unanswered = 40 - answered;
+      document.getElementById('finishModalText').innerHTML = unanswered > 0
+        ? `Anda baru menjawab <strong>${answered} dari 40 soal</strong> (masih ada <strong>${unanswered} soal kosong</strong>). Apakah Anda yakin ingin mengumpulkan ujian sekarang?`
+        : `Luar biasa! Seluruh <strong>40 soal</strong> telah terjawab. Siap melihat nilai akhir dan pembahasan lengkap?`;
+      document.getElementById('finishModal').classList.add('open');
+    }
+
+    function closeFinishModal() {
+      document.getElementById('finishModal').classList.remove('open');
+    }
+
+    function submitExam() {
+      closeFinishModal();
+      examSubmitted = true;
+      clearInterval(examTimerInterval);
+      document.getElementById('btnFinishExamTop').style.display = 'none';
+
+      let totalCorrect = 0;
+      const babStats = {
+        1: { name: 'Bab 1: Pangkat & Bentuk Akar', ok: 0, total: 0 },
+        2: { name: 'Bab 2: Transformasi Geometri', ok: 0, total: 0 },
+        3: { name: 'Bab 3: Kesebangunan & Kongruen', ok: 0, total: 0 },
+        4: { name: 'Bab 4: Bangun Ruang Sisi Lengkung', ok: 0, total: 0 }
+      };
+
+      examQuestions.forEach(q => {
+        babStats[q.bab].total++;
+        if (evaluateQuestion(q, examAnswers[q.no])) {
+          totalCorrect++;
+          babStats[q.bab].ok++;
+        }
+      });
+
+      const finalScore = ((totalCorrect / 40) * 100).toFixed(1).replace('.0', '');
+      let predikat = 'Perlu Bimbingan Intensif';
+      if (finalScore >= 90) predikat = 'Sangat Baik (Istimewa)';
+      else if (finalScore >= 78) predikat = 'Baik (Tuntas KKM)';
+      else if (finalScore >= 65) predikat = 'Cukup (Mendekati KKM)';
+
+      const resArea = document.getElementById('examResultArea');
+      resArea.style.display = 'block';
+      resArea.innerHTML = `
+        <div class="score-hero">
+          <div>
+            <span class="pill" style="background:rgba(255,255,255,0.18);color:#fff;">Hasil Simulasi Ujian ASAS Varian #${examVariantCount}</span>
+            <h2 style="font-size:1.55rem;margin-top:8px;">Predikat: ${predikat}</h2>
+            <p style="color:#dbeafe;font-size:0.92rem;margin-top:4px;">
+              Anda menjawab benar <strong>${totalCorrect} soal</strong> dan salah/kosong <strong>${40 - totalCorrect} soal</strong> dari total 40 soal.
+            </p>
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn" style="background:#fff;color:#1e3a8a;" onclick="generateNewExamVariant()">
+                🔄 Ulangi dengan Paket Soal Baru
+              </button>
+              <button class="btn" style="background:rgba(255,255,255,0.16);color:#fff;border-color:rgba(255,255,255,0.3);" onclick="jumpToExamIdx(0)">
+                📖 Tinjau Pembahasan Nomor 1–40
+              </button>
+            </div>
+          </div>
+
+          <div class="score-circle">
+            <div style="font-size:0.72rem;text-transform:uppercase;color:#bfdbfe;font-weight:700;">Nilai Akhir</div>
+            <div style="font-size:2.1rem;font-weight:900;line-height:1.1;">${finalScore}</div>
+            <div style="font-size:0.74rem;color:#dbeafe;">Skala 100</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.05rem;margin-bottom:14px;">📊 Analisis Penguasaan per Lingkup Materi (Kisi-Kisi)</h3>
+          <div class="materi-grid">
+            ${Object.values(babStats).map(b => {
+              const pct = Math.round((b.ok / b.total) * 100);
+              return `
+                <div class="concept-box" style="padding:13px;">
+                  <div style="display:flex;justify-content:space-between;font-size:0.86rem;font-weight:700;">
+                    <span>${b.name}</span>
+                    <span style="color:var(--primary);">${b.ok}/${b.total} (${pct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${pct}%;background:${pct >= 75 ? 'var(--emerald)' : pct >= 50 ? 'var(--primary)' : 'var(--rose)'};"></div>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+          <p style="font-size:0.83rem;color:var(--text-muted);margin-top:12px;">
+            💡 Klik nomor soal mana saja di panel kanan (hijau = benar, merah = salah) untuk melihat kunci jawaban dan langkah penyelesaiannya di bawah ini.
+          </p>
+        </div>
+      `;
+
+      renderExamCurrentQuestion();
+      renderExamNavGrid();
+      resArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* =========================================================================
+       8. MAIN TAB SWITCHER & INITIALIZATION
+       ========================================================================= */
+    function switchMainTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === `view-${tabName}`);
+      });
+
+      if (tabName === 'ujian' && !examTimerInterval && !examSubmitted) {
+        startExamTimer();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      selectBab(1, document.querySelector('.bab-card-btn'));
+      renderPracticeList();
+      renderExamCurrentQuestion();
+      renderExamNavGrid();
+    });
+  </script>
+</body>
+</html>
